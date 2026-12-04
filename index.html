@@ -88,11 +88,10 @@
     line-height:1.22;letter-spacing:-.03em;
     margin:16px 0 20px;font-weight:800;color:var(--navy);
   }
-  h1 em{font-style:normal;position:relative;white-space:nowrap}
-  h1 em::after{
-    content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
-    background:linear-gradient(90deg,rgba(232,199,119,.55),rgba(232,199,119,.15));
-    z-index:-1;border-radius:3px;
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(transparent 58%, rgba(232,199,119,.55) 58%, rgba(232,199,119,.55) 94%, transparent 94%);
+    padding:0 2px;
   }
   .lead{font-size:clamp(15.5px,1.5vw,17.5px);color:#414c5c;max-width:37em;margin:0 0 30px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -297,7 +296,7 @@
       <div class="hero-grid">
         <div>
           <span class="eyebrow">콘텐츠 · 사업계획서 · 전자책</span>
-          <h1>검색되고, 읽히고,<br><em>문의로 이어지는</em> 글.</h1>
+          <h1>검색되고, 읽히고,<br><em>문의로 이어지는 글</em>.</h1>
           <p class="lead">
             블로그·릴스 콘텐츠 월 납품부터 정부지원사업 사업계획서 초안, AI 매출 세팅 전자책까지.
             기획부터 최종 납품까지 한 사람이 직접 씁니다. 결과물은 샘플로 먼저 확인하세요.
