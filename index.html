@@ -403,7 +403,7 @@
           </ul>
         </div>
 
-        <form id="freeTrialForm" class="ft-form" action="https://formsubmit.co/itslit1234@naver.com" method="POST" novalidate>
+        <form id="freeTrialForm" class="ft-form" action="https://formsubmit.co/hyuck9859@gmail.com" method="POST" novalidate>
           <div class="ft-field">
             <label for="ft-biz">업체명 / 업종</label>
             <input id="ft-biz" name="업체·업종" type="text" placeholder="예: 강남 필라테스 / 요가 스튜디오" required autocomplete="organization">
@@ -424,6 +424,8 @@
           </div>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important">
           <input type="hidden" name="_subject" value="[그로우랩] 10초 무료 원고 신청">
+          <input type="hidden" name="_cc" value="itslit1234@naver.com">
+          <input type="hidden" name="_replyto" value="" id="ftReplyto">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <button class="btn btn-gold ft-submit" id="ftSubmit" type="submit">무료 샘플 1편 받아보기</button>
@@ -866,7 +868,7 @@
   var form = document.getElementById('freeTrialForm');
   var btn = document.getElementById('ftSubmit');
   var status = document.getElementById('ftStatus');
-  var ENDPOINT = 'https://formsubmit.co/itslit1234@naver.com';
+  var ENDPOINT = 'https://formsubmit.co/hyuck9859@gmail.com';
   var BTN_LABEL = '무료 샘플 1편 받아보기';
 
   if (form) {
@@ -897,6 +899,8 @@
 
       var subjectField = form.querySelector('input[name="_subject"]');
       if (subjectField) subjectField.value = '[그로우랩] 10초 무료 원고 신청 — ' + biz;
+      var replyto = document.getElementById('ftReplyto');
+      if (replyto && contact.indexOf('@') > -1) replyto.value = contact;
       var topicField = form.querySelector('input[name="원하는 주제"]');
       if (topicField && !topic) topicField.value = '(지정 없음 — 업종에 맞춰 제안)';
 
