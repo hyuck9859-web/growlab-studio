@@ -870,6 +870,18 @@
   var BTN_LABEL = '무료 샘플 1편 받아보기';
 
   if (form) {
+    // Prepare the hidden target frame up front so its first blank load cannot pass for a submit result.
+    var frame = document.getElementById('ftSink');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.id = 'ftSink';
+      frame.name = 'ftSink';
+      frame.style.display = 'none';
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('title', 'form target');
+      document.body.appendChild(frame);
+    }
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
@@ -900,17 +912,7 @@
         btn.textContent = '신청 완료';
       };
 
-      // Native form POST into a hidden frame: not subject to CORS, works in mobile in-app browsers.
-      var frame = document.getElementById('ftSink');
-      if (!frame) {
-        frame = document.createElement('iframe');
-        frame.id = 'ftSink';
-        frame.name = 'ftSink';
-        frame.style.display = 'none';
-        frame.setAttribute('aria-hidden', 'true');
-        frame.setAttribute('title', 'form target');
-        document.body.appendChild(frame);
-      }
+      // Native form POST into the hidden frame: not subject to CORS, works in mobile in-app browsers.
       var quick = setTimeout(function(){
         done('신청 내용을 보냈습니다. 영업일 기준 1~2일 안에 회신드립니다. 확인이 없으면 itslit1234@naver.com 으로 한 줄 남겨 주세요.');
       }, 3500);
