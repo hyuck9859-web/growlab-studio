@@ -403,7 +403,7 @@
           </ul>
         </div>
 
-        <form id="freeTrialForm" class="ft-form" action="https://formsubmit.co/ajax/itslit1234@naver.com" method="POST" novalidate>
+        <form id="freeTrialForm" class="ft-form" action="https://formsubmit.co/itslit1234@naver.com" method="POST" novalidate>
           <div class="ft-field">
             <label for="ft-biz">업체명 / 업종</label>
             <input id="ft-biz" name="업체·업종" type="text" placeholder="예: 강남 필라테스 / 요가 스튜디오" required autocomplete="organization">
@@ -427,7 +427,7 @@
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <button class="btn btn-gold ft-submit" id="ftSubmit" type="submit">무료 샘플 1편 받아보기</button>
-          <p class="ft-note">전화·방문 영업은 하지 않습니다. 보내드린 원고에 회신하지 않으시면 그대로 종료됩니다.</p>
+          <p class="ft-note">전송에 몇 초 걸릴 수 있습니다. 전화·방문 영업은 하지 않습니다. 보내드린 원고에 회신하지 않으시면 그대로 종료됩니다.</p>
           <div class="ft-alt">
             <span>폼 전송이 안 되면</span>
             <button type="button" class="ft-copy" id="copyEmail" data-email="itslit1234@naver.com">itslit1234@naver.com 주소 복사</button>
@@ -866,7 +866,7 @@
   var form = document.getElementById('freeTrialForm');
   var btn = document.getElementById('ftSubmit');
   var status = document.getElementById('ftStatus');
-  var ENDPOINT = 'https://formsubmit.co/ajax/itslit1234@naver.com';
+  var ENDPOINT = 'https://formsubmit.co/itslit1234@naver.com';
   var BTN_LABEL = '무료 샘플 1편 받아보기';
 
   if (form) {
@@ -883,14 +883,10 @@
         return;
       }
 
-      var data = new URLSearchParams();
-      data.append('업체·업종', biz);
-      data.append('회신처', contact);
-      data.append('원하는 주제', topic || '(지정 없음 — 업종에 맞춰 제안)');
-      data.append('신청 페이지', location.href);
-      data.append('_subject', '[그로우랩] 10초 무료 원고 신청 — ' + biz);
-      data.append('_template', 'table');
-      data.append('_captcha', 'false');
+      var subjectField = form.querySelector('input[name="_subject"]');
+      if (subjectField) subjectField.value = '[그로우랩] 10초 무료 원고 신청 — ' + biz;
+      var topicField = form.querySelector('input[name="원하는 주제"]');
+      if (topicField && !topic) topicField.value = '(지정 없음 — 업종에 맞춰 제안)';
 
       btn.disabled = true;
       btn.textContent = '보내는 중…';
@@ -904,39 +900,27 @@
         btn.textContent = '신청 완료';
       };
 
-      // A form-encoded POST is a simple request, so no CORS preflight is needed.
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: data
-      }).then(function(res){
-        return res.json().catch(function(){ return {}; }).then(function(json){
-          if (!res.ok || (json && String(json.success) === 'false')) throw new Error('failed');
-          done('신청이 접수됐습니다. 영업일 기준 1~2일 안에 ' + contact + ' 으로 원고와 함께 회신드립니다.');
-        });
-      }).catch(function(){
-        // Last resort: a native form POST into a hidden frame (not subject to CORS).
-        try {
-          var frame = document.getElementById('ftSink');
-          if (!frame) {
-            frame = document.createElement('iframe');
-            frame.id = 'ftSink';
-            frame.name = 'ftSink';
-            frame.style.display = 'none';
-            frame.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(frame);
-          }
-          form.setAttribute('target', 'ftSink');
-          form.setAttribute('action', 'https://formsubmit.co/itslit1234@naver.com');
-          HTMLFormElement.prototype.submit.call(form);
-          setTimeout(function(){ done('신청 내용을 보냈습니다. 영업일 기준 1~2일 안에 회신드립니다. 회신이 없으면 itslit1234@naver.com 으로 한 줄 남겨 주세요.'); }, 1200);
-        } catch (err) {
-          btn.disabled = false;
-          btn.textContent = BTN_LABEL;
-          status.className = 'ft-status err';
-          status.innerHTML = '전송이 막혔습니다. <b>itslit1234@naver.com</b> 으로 업종만 한 줄 보내 주시면 바로 써서 보내드립니다. 아래 주소 복사 버튼을 눌러 주세요.';
-        }
-      });
+      // Native form POST into a hidden frame: not subject to CORS, works in mobile in-app browsers.
+      var frame = document.getElementById('ftSink');
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.id = 'ftSink';
+        frame.name = 'ftSink';
+        frame.style.display = 'none';
+        frame.setAttribute('aria-hidden', 'true');
+        frame.setAttribute('title', 'form target');
+        document.body.appendChild(frame);
+      }
+      var quick = setTimeout(function(){
+        done('신청 내용을 보냈습니다. 영업일 기준 1~2일 안에 회신드립니다. 확인이 없으면 itslit1234@naver.com 으로 한 줄 남겨 주세요.');
+      }, 3500);
+      frame.onload = function(){
+        clearTimeout(quick);
+        done('신청이 접수됐습니다. 영업일 기준 1~2일 안에 ' + contact + ' 으로 원고와 함께 회신드립니다.');
+      };
+      form.setAttribute('target', 'ftSink');
+      form.setAttribute('action', ENDPOINT);
+      HTMLFormElement.prototype.submit.call(form);
     });
   }
 
