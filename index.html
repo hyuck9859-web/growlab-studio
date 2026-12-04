@@ -403,7 +403,7 @@
           </ul>
         </div>
 
-        <form id="freeTrialForm" class="ft-form" action="https://formsubmit.co/hyuck9859@gmail.com" method="POST" novalidate>
+        <form id="freeTrialForm" class="ft-form" action="https://formsubmit.co/ajax/hyuck9859@gmail.com" method="POST" novalidate>
           <div class="ft-field">
             <label for="ft-biz">업체명 / 업종</label>
             <input id="ft-biz" name="업체·업종" type="text" placeholder="예: 강남 필라테스 / 요가 스튜디오" required autocomplete="organization">
@@ -868,22 +868,10 @@
   var form = document.getElementById('freeTrialForm');
   var btn = document.getElementById('ftSubmit');
   var status = document.getElementById('ftStatus');
-  var ENDPOINT = 'https://formsubmit.co/hyuck9859@gmail.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/hyuck9859@gmail.com';
   var BTN_LABEL = '무료 샘플 1편 받아보기';
 
   if (form) {
-    // Prepare the hidden target frame up front so its first blank load cannot pass for a submit result.
-    var frame = document.getElementById('ftSink');
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.id = 'ftSink';
-      frame.name = 'ftSink';
-      frame.style.display = 'none';
-      frame.setAttribute('aria-hidden', 'true');
-      frame.setAttribute('title', 'form target');
-      document.body.appendChild(frame);
-    }
-
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
@@ -907,7 +895,7 @@
       btn.disabled = true;
       btn.textContent = '보내는 중…';
       status.className = 'ft-status';
-      status.textContent = '';
+      status.textContent = '전송 중입니다. 창을 닫지 말고 잠시만 기다려 주세요.';
 
       var done = function(msg){
         form.reset();
@@ -916,17 +904,22 @@
         btn.textContent = '신청 완료';
       };
 
-      // Native form POST into the hidden frame: not subject to CORS, works in mobile in-app browsers.
-      var quick = setTimeout(function(){
-        done('신청 내용을 보냈습니다. 영업일 기준 1~2일 안에 회신드립니다. 확인이 없으면 itslit1234@naver.com 으로 한 줄 남겨 주세요.');
-      }, 3500);
-      frame.onload = function(){
-        clearTimeout(quick);
-        done('신청이 접수됐습니다. 영업일 기준 1~2일 안에 ' + contact + ' 으로 원고와 함께 회신드립니다.');
-      };
-      form.setAttribute('target', 'ftSink');
-      form.setAttribute('action', ENDPOINT);
-      HTMLFormElement.prototype.submit.call(form);
+      var params = new URLSearchParams(new FormData(form));
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: params
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(json){
+          if (!res.ok || (json && String(json.success) === 'false')) throw new Error('failed');
+          done('신청이 접수됐습니다. 영업일 기준 1~2일 안에 ' + contact + ' 으로 원고와 함께 회신드립니다.');
+        });
+      }).catch(function(){
+        btn.disabled = false;
+        btn.textContent = BTN_LABEL;
+        status.className = 'ft-status err';
+        status.innerHTML = '전송이 지연되고 있습니다. 1분 뒤에도 확인 문구가 없으면 <b>itslit1234@naver.com</b> 으로 업종만 한 줄 보내 주세요(아래 주소 복사 버튼).';
+      });
     });
   }
 
