@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hyuck9859-web.github.io/growlab-studio/sitemap.xml
