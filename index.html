@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://hyuck9859-web.github.io/growlab-studio/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="그로우랩스튜디오 — 블로그가 멈춘 사이, 검색 손님은 다른 곳으로 갑니다">
+<meta property="og:image:alt" content="그로우랩스튜디오 — 블로그가 멈춘 사이, 검색 손님은 떠납니다">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="월 30만 원, 블로그 원고 8편 + 릴스 4편 | 그로우랩스튜디오">
 <meta name="twitter:description" content="주 2회 발행할 원고를 월 30만 원에. 첫 원고 1편은 무료로 먼저 받아보고 결정하세요.">
@@ -121,8 +121,8 @@
   .hero{padding:clamp(48px,7vw,92px) 0 clamp(24px,3vw,36px)}
   .hero-grid{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:clamp(32px,5vw,72px);align-items:end}
   .hero h1{
-    font-size:clamp(1.95rem,4.3vw,3.35rem);
-    letter-spacing:-.045em;line-height:1.14;margin:24px 0 0;
+    font-size:clamp(1.85rem,3.6vw,2.7rem);
+    letter-spacing:-.04em;line-height:1.2;margin:24px 0 0;
   }
   .hero h1 .line{display:block}
   .lede{
@@ -232,7 +232,7 @@
   .tier .name{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-height:19px}
   .tier .flag{font-size:9.5px;letter-spacing:.12em;background:var(--ink);color:var(--paper);padding:2px 6px}
   .tier .amount{font-size:1.55rem;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:10px;line-height:1.15}
-  .tier .amount small{font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:5px}
+  .tier .amount small{font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:2px}
   .tier .days{font-size:11.5px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
   .tier ul{margin:16px 0 18px;display:grid;gap:6px}
   .tier li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
@@ -331,9 +331,8 @@
   .toc li{counter-increment:toc;display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.55;color:var(--ink-2)}
   .toc li:first-child{border-top:0}
   .toc li::before{content:counter(toc,decimal-leading-zero);font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.04em;padding-top:2px}
-  .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .shots figure{margin:0;border:1px solid var(--line);background:var(--panel)}
-  .shots figure:first-child{grid-row:span 2}
   .shots img{width:100%;height:auto}
   .shots figcaption{font-size:10.5px;letter-spacing:.02em;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line-soft)}
 
@@ -346,7 +345,8 @@
   .band-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:26px}
   .band .link-arrow{color:var(--paper);border-bottom-color:rgba(245,243,238,.4)}
   .band .link-arrow:hover{border-bottom-color:var(--paper)}
-  .band-meta{margin-top:28px;padding-top:14px;border-top:1px solid rgba(245,243,238,.22);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:11.5px;color:rgba(245,243,238,.62)}
+  .band-meta{margin-top:28px;padding-top:16px;border-top:1px solid rgba(245,243,238,.22);display:grid;gap:8px;font-size:11.5px;color:rgba(245,243,238,.62)}
+  .band-meta .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
   .band-meta a{border-bottom:1px solid rgba(245,243,238,.35);padding-bottom:1px}
   .band-meta a:hover{border-color:var(--paper);color:var(--paper)}
   .band-meta .dot{color:rgba(245,243,238,.3)}
@@ -402,7 +402,6 @@
     .job{padding:16px 0 18px;border-left:0;border-top:1px solid var(--line-soft)}
     .job:first-child{border-top:0;padding-top:0}
     .split,.book{grid-template-columns:1fr}
-    .shots figure:first-child{grid-row:auto}
     .steps{grid-template-columns:1fr 1fr}
     .step{padding:16px 0 18px;border-left:0;border-top:1px solid var(--line-soft)}
     .step:first-child,.step:nth-child(2){border-top:0}
@@ -437,6 +436,7 @@
     .foot-grid{grid-template-columns:1fr;gap:24px}
     .foot-legal{flex-direction:column;gap:8px}
     .specs li{padding:0 10px}
+    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 </style>
 </head>
@@ -473,7 +473,7 @@
           <p class="kicker"><span class="idx">01</span>소상공인 · 원장님 · 대표를 위한 콘텐츠 납품</p>
           <h1>
             <span class="line">블로그가 멈춘 사이,</span>
-            <span class="line">검색 손님은 다른 곳으로 갑니다.</span>
+            <span class="line">검색 손님은 떠납니다.</span>
           </h1>
           <p class="lede">
             <b>월 30만 원</b>이면 블로그 원고 8편과 릴스·카드뉴스 4편을 받아 주 2회 발행을 이어갈 수 있습니다.
@@ -917,12 +917,15 @@
             <a class="link-arrow" href="#samples">샘플 먼저 보기 <span aria-hidden="true">→</span></a>
           </div>
           <div class="band-meta">
-            <span>메일 확인하는 대로 순서대로 답장드립니다.</span>
-            <span class="dot">·</span>
-            <a href="mailto:itslit1234@naver.com">itslit1234@naver.com</a>
-            <button type="button" class="ft-copy js-copy-email" data-email="itslit1234@naver.com">주소 복사</button>
-            <span class="dot">·</span>
-            <span>계약 전 견적서 제공</span>
+            <div class="row">
+              <a href="mailto:itslit1234@naver.com">itslit1234@naver.com</a>
+              <button type="button" class="ft-copy js-copy-email" data-email="itslit1234@naver.com">주소 복사</button>
+            </div>
+            <div class="row">
+              <span>메일 확인하는 대로 순서대로 답장드립니다.</span>
+              <span class="dot">·</span>
+              <span>계약 전 견적서 제공</span>
+            </div>
           </div>
         </div>
       </div>
