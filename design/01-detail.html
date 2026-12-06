@@ -237,17 +237,23 @@
   }
 
   /* ---------- print: one A4 cover page ---------- */
-  @page{size:A4;margin:0}
+  @page{size:A4 portrait;margin:0}
   @media print{
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    body{background:#fff}
+    html,body{margin:0;padding:0;background:#f5f2ec}
     .topbar,.statement,.ba,.notes,.highlights,.hl-cta,.changelog,.pagefoot{display:none!important}
-    .hero{height:297mm;min-height:0;display:flex;align-items:flex-end}
-    .hero .inner{padding:0 18mm 20mm}
-    .hero h1{font-size:33pt;margin-top:7mm}
-    .hero .lede{font-size:10pt;margin-top:6mm;max-width:36em}
-    .hero .meta{margin-top:9mm;padding-top:5mm;gap:12mm}
-    .hero-tag{right:18mm;bottom:12mm}
+    .hero{height:auto;min-height:0;display:block;background:#f5f2ec}
+    .hero img{position:static;width:100%;height:162mm;object-fit:cover}
+    .hero::after{display:none}
+    .hero .inner{max-width:none;margin:0;padding:11mm 18mm 0}
+    .eyebrow{font-size:8pt}
+    .hero h1{font-size:27pt;margin-top:5mm;line-height:1.36}
+    .hero .lede{font-size:9.5pt;margin-top:5mm;max-width:42em;line-height:1.8}
+    .hero .meta{margin-top:8mm;padding-top:5mm;gap:12mm;border-top:1px solid #d8d2c4;max-width:none}
+    .hero .meta div{font-size:7pt}
+    .hero .meta div b{font-size:9pt;margin-top:1.5mm}
+    .hero-tag{position:static;margin:8mm 0 0;display:flex;gap:3mm}
+    .hero-tag span{background:none;border:1px solid #bdb6a6;color:#6b6558;font-size:7pt;padding:2mm 3mm}
   }
 </style>
 </head>

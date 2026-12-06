@@ -109,8 +109,9 @@
   .fig{position:relative;overflow:hidden;background:var(--bone)}
   .fig img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
   .fig:hover img{transform:scale(1.025)}
-  figcaption{font-family:var(--latin);font-size:9.5px;letter-spacing:.13em;color:var(--muted);margin-top:12px;display:flex;justify-content:space-between;gap:16px}
+  figcaption{font-family:var(--latin);font-size:9.5px;letter-spacing:.13em;color:var(--muted);margin-top:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   figcaption b{font-weight:500;color:var(--ink-2);letter-spacing:.05em}
+  figcaption span{text-align:right}
 
   /* ---------- split ---------- */
   .split{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,4.4vw,72px);align-items:center}
@@ -259,26 +260,65 @@
   }
 
   /* ---------- print (A4, proposal attachment) ---------- */
-  @page{size:A4;margin:0}
+  @page{size:A4 portrait;margin:0}
   @media print{
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    body{background:#fff;font-size:10.5pt}
+    html,body{margin:0;padding:0;background:#fff;font-size:10pt}
     .nav,.buybar,.mobilebar,.scroll,.hero-cap{display:none!important}
-    .hero{min-height:0;height:150mm;display:flex;align-items:flex-end;page-break-after:always;break-after:page}
-    .hero-copy{padding:0 18mm 16mm}
-    .hero h1{font-size:34pt;margin-top:8mm}
-    .hero .lede{font-size:10pt;margin-top:6mm;max-width:34em}
-    .sec{padding:16mm 0;break-inside:avoid;page-break-inside:avoid}
-    .wrap{padding:0 18mm;max-width:none}
-    .band{padding:16mm 0}
+    main>section{break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid;padding:16mm 18mm}
+    main>section:first-child{break-before:auto;page-break-before:auto;padding:0}
+    .wrap{max-width:none;padding:0;margin:0}
+    .hero{height:262mm;min-height:0;display:flex;align-items:flex-end;margin:0}
+    .hero-copy{max-width:none;margin:0;padding:0 18mm 18mm}
+    .hero-copy .inner{max-width:150mm}
+    .hero h1{font-size:30pt;margin-top:5mm;line-height:1.34}
+    .hero .lede{font-size:10pt;margin-top:5mm;max-width:32em}
+    .hero .hero-meta{margin-top:7mm;gap:7mm}
+    .hero .hero-meta span{font-size:8pt}
+    .sec-head{max-width:none}
+    h2{font-size:19pt;line-height:1.42}
+    .body-copy{font-size:9.5pt;line-height:1.85}
     .split,.buy-grid{display:block}
-    .split .fig,.buy-grid .fig{margin-top:8mm;aspect-ratio:16/10}
-    .split .txt,.split .panel{margin-bottom:2mm}
-    .steps{break-inside:avoid}
-    .quotes{grid-template-columns:1fr;gap:4mm}
-    .quotes figure{min-height:0;padding:6mm 7mm}
-    .pagefoot{padding:12mm 18mm;break-before:avoid}
+    .split .txt,.split .visual,.split .panel,.buy-grid .visual,.buy-grid .panel{grid-column:auto;grid-row:auto}
+    .split .fig,.split .fig.tall,.buy-grid .fig{aspect-ratio:auto;height:112mm;margin-top:8mm}
     .fig img{transition:none}
+    figcaption{font-size:7.5pt;margin-top:3mm}
+    .band{padding:16mm 18mm;break-before:page;page-break-before:always}
+    .stats{margin-top:10mm}
+    .stats div{padding:6mm 6mm 6mm 0}
+    .stats div:not(:first-child){padding-left:6mm}
+    .stats b{font-size:26pt}
+    .stats span{font-size:8.5pt;margin-top:3mm}
+    .ph{margin-top:11mm}
+    .ph-note{font-size:8.5pt;margin-top:6mm}
+    .comp{margin-top:10mm}
+    .comp .r{padding:3.2mm 0;grid-template-columns:34mm 1fr 16mm;gap:6mm}
+    .comp .r b{font-size:9.5pt}
+    .comp .r em{font-size:8pt}
+    .comp .r .pct{font-size:9.5pt}
+    .steps{margin-top:8mm!important}
+    .steps li{padding:4mm 0;grid-template-columns:20mm 1fr;gap:5mm}
+    .steps h3{font-size:10pt}
+    .steps p{font-size:8.8pt;line-height:1.8}
+    .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:8mm}
+    .quotes figure{margin:0;min-height:0;padding:4.5mm 5mm;break-inside:avoid}
+    .quotes .stars{font-size:7pt}
+    .quotes blockquote{font-size:8.8pt;line-height:1.8;margin-top:3mm}
+    .quotes figcaption{margin-top:4mm;font-size:7.5pt}
+    .buy{break-before:auto;page-break-before:auto}
+    .buy .opt-group{margin-top:8mm;padding-top:6mm}
+    .opts span{padding:3mm 5mm;font-size:9pt}
+    .buy .amount{margin-top:7mm;padding-top:5mm}
+    .buy .amount b{font-size:16pt}
+    .buy .cta{padding:4.5mm 0;margin-top:5mm;font-size:10pt}
+    .buy .cta-sub{padding:3.6mm 0;margin-top:2mm;font-size:9pt}
+    .buy .fine{font-size:8pt;margin-top:4mm}
+    .spec{margin-top:10mm;break-inside:avoid}
+    .spec .r{padding:2.6mm 0;grid-template-columns:26mm 1fr;font-size:8.8pt}
+    .pagefoot{padding:8mm 18mm;margin-top:8mm;break-inside:avoid}
+    .pagefoot .top{padding-bottom:6mm}
+    .pagefoot .bottom{margin-top:5mm;font-size:7pt}
+    .pagefoot .bottom p{font-size:7.5pt;line-height:1.7}
   }
 </style>
 </head>
