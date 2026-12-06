@@ -222,7 +222,10 @@
   .sample{display:grid;grid-template-columns:minmax(0,6.6fr) minmax(0,5.4fr);gap:clamp(26px,3.4vw,44px);align-items:start;padding:clamp(30px,3.6vw,44px) 0;border-top:1px solid var(--ink)}
   .sample:first-of-type{border-top:1px solid var(--ink)}
   .sample + .sample{margin-top:0}
-  .sample:nth-of-type(even) .shot{order:2}
+  .sample > .shot{grid-column:1;grid-row:1}
+  .sample > div:not(.thirds):not(.detailshot){grid-column:2;grid-row:1}
+  .sample:nth-of-type(even) > .shot{grid-column:2}
+  .sample:nth-of-type(even) > div:not(.thirds):not(.detailshot){grid-column:1}
   .shot{display:block;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden}
   .shot img{width:100%}
   .shot .zoom{position:absolute;right:10px;bottom:10px;background:rgba(19,19,19,.86);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:6px 9px}
@@ -235,10 +238,10 @@
   .sample .points li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:7px;font-size:12.4px;line-height:1.65;color:var(--ink-2)}
   .sample .points li .n{font-family:"Inter";font-size:10px;font-weight:700;color:var(--clay);padding-top:2px}
   .sample .acts{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:20px;align-items:center}
-  .thirds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;grid-column:1 / -1}
+  .thirds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;grid-column:1 / -1;grid-row:2}
   .thirds figure{margin:0;border:1px solid var(--line);background:#0f2b21}
   .thirds img{width:100%}
-  .detailshot{margin:6px 0 0;grid-column:1 / -1;border:1px solid var(--line);background:#fff}
+  .detailshot{margin:6px 0 0;grid-column:1 / -1;grid-row:2;border:1px solid var(--line);background:#fff}
   .detailshot img{width:100%}
   .detailshot figcaption{font-size:10.5px;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line-soft)}
 
@@ -322,7 +325,7 @@
     .prod{grid-template-columns:1fr}
     .prod-card{border-left:0;padding-left:0;padding-right:0}
     .sample{grid-template-columns:1fr;gap:22px}
-    .sample:nth-of-type(even) .shot{order:0}
+    .sample > .shot,.sample > div:not(.thirds):not(.detailshot),.sample:nth-of-type(even) > .shot,.sample:nth-of-type(even) > div:not(.thirds):not(.detailshot){grid-column:1;grid-row:auto}
     .thirds{order:3}
     .steps{grid-template-columns:1fr 1fr}
     .step{padding:16px 0 18px;border-left:0;border-top:1px solid var(--line-soft)}
