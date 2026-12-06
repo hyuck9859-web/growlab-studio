@@ -157,6 +157,49 @@
   .end b{font-family:"Inter";font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
   .disclaim{font-size:10.5px;color:#9a968b;line-height:1.7;margin-top:6px}
 
+
+  /* ---------- design system + mobile web ---------- */
+  .sys{display:grid;grid-template-columns:392px 1fr;gap:44px;margin-top:28px;align-items:start}
+  .phone{width:392px;border:1px solid #cfcabb;border-radius:26px;overflow:hidden;background:#f8f7f2;box-shadow:0 18px 40px rgba(20,35,29,.10);position:relative}
+  .phone .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #dcd8cc}
+  .phone .bar b{font-family:"Inter";font-size:10px;letter-spacing:.32em;font-weight:600;color:#17211d}
+  .phone .bar span{font-size:12px;color:#3b4540;letter-spacing:.1em}
+  .phone .ph-hero{position:relative;background:linear-gradient(150deg,#e6ebe0,#d3ddcf 55%,#c6d2c0);padding:34px 20px 22px}
+  .phone .ph-hero .k{font-family:"Inter";font-size:7.5px;letter-spacing:.2em;color:#4d5b50;text-transform:uppercase}
+  .phone .ph-hero h4{font-size:22px;line-height:1.42;letter-spacing:-.04em;color:#16211b;margin-top:10px}
+  .phone .ph-hero p{font-size:9.5px;line-height:1.8;color:#4a564c;margin-top:8px}
+  .phone .ph-cta{margin-top:14px;background:#12463e;color:#f4f1e8;font-size:10.5px;font-weight:700;text-align:center;padding:11px 0;letter-spacing:.02em}
+  .phone .ph-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #dcd8cc;background:#fff}
+  .phone .ph-stats div{padding:10px 8px;text-align:center;border-left:1px solid #e6e2d5}
+  .phone .ph-stats div:first-child{border-left:0}
+  .phone .ph-stats b{display:block;font-family:"Inter";font-size:12px;font-weight:600;color:#12463e}
+  .phone .ph-stats span{display:block;font-size:7.5px;color:#8b9089;margin-top:1px}
+  .phone .ph-list{padding:12px 18px 14px;background:#fff}
+  .phone .ph-list .t{font-size:8px;font-family:"Inter";letter-spacing:.16em;color:#8b9089;text-transform:uppercase}
+  .phone .ph-list .r{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid #eeeadf;font-size:9.5px;color:#39443d}
+  .phone .ph-list .r b{font-weight:600}
+  .phone .ph-sticky{background:#12463e;color:#f4f1e8;text-align:center;font-size:10px;font-weight:700;padding:12px 0;letter-spacing:.04em}
+  .phone-cap{font-size:10.5px;color:var(--muted);margin-top:10px;text-align:center;font-family:"Inter";letter-spacing:.06em}
+
+  .sys-right .blk + .blk{margin-top:22px;border-top:1px solid var(--line2);padding-top:16px}
+  .sys-right h4{font-family:"Inter";font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .swatches{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .swatch{width:96px}
+  .swatch i{display:block;height:44px;border:1px solid rgba(0,0,0,.06)}
+  .swatch b{display:block;font-family:"Inter";font-size:9px;letter-spacing:.06em;margin-top:5px;color:var(--ink)}
+  .swatch span{display:block;font-size:9px;color:var(--muted);font-family:"Inter"}
+  .scale{margin-top:10px}
+  .scale .r{display:flex;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid var(--line2)}
+  .scale .r .lbl{font-family:"Inter";font-size:9px;letter-spacing:.1em;color:var(--muted);width:78px;flex:none}
+  .scale .r .demo{color:var(--ink);line-height:1.2}
+  .scale .r .px{font-family:"Inter";font-size:9px;color:var(--muted);margin-left:auto}
+  .comp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .comp .b1{background:#12463e;color:#f4f1e8;font-size:10px;font-weight:600;padding:8px 14px}
+  .comp .b2{border:1px solid #b9b5a8;color:#39443d;font-size:10px;padding:8px 14px}
+  .comp .bd{background:#eee9dd;color:#5b655e;font-size:9px;padding:4px 8px;font-family:"Inter";letter-spacing:.08em}
+  .comp .in{border-bottom:1px solid #b9b5a8;font-size:10px;color:#8b9089;padding:6px 2px;width:150px}
+  .comp .card{border:1px solid #ddd8c8;background:#fff;padding:8px 10px;font-size:9.5px;color:#39443d}
+  .sys-note{margin-top:12px;font-size:10.5px;line-height:1.75;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -166,7 +209,7 @@
   <section class="cover" id="cover" role="img" aria-label="샘플 02 표지와 랜딩 히어로 미리보기">
     <div class="cover-top">
       <p class="idx">Sample 02 — Clinic Landing Page</p>
-      <p class="meta">가상 의원 루멘피부과 · 여드름·흉터 클리닉 · 데스크톱/모바일 · 작업 7일</p>
+      <p class="meta">가상 의원 루멘피부과 · 데스크톱·모바일 웹 · 디자인 시스템 · 작업 7일</p>
     </div>
     <h1>예약 버튼이 열두 개였던<br>페이지를, 하나로.</h1>
     <p class="sub">환자가 페이지에서 하는 일은 하나입니다. “이 병원에 맡겨도 되는가”를 판단하고 예약하는 것. 그 판단에 필요 없는 것을 덜어내고, 필요한 것을 앞으로 옮겼습니다.</p>
@@ -356,9 +399,79 @@
     </div>
   </section>
 
+
+  <!-- ========== SYSTEM + MOBILE ========== -->
+  <section class="sect" aria-label="디자인 시스템과 모바일 웹 화면">
+    <p class="kicker">05 — Design system &amp; Mobile web</p>
+    <h2>같은 브랜드를, 모바일에서도 같은 규칙으로.</h2>
+    <p class="lede">데스크톱 랜딩만 예쁘면 모바일에서 무너집니다. 색·글자 크기·버튼·표를 규칙으로 먼저 정하고, 데스크톱과 모바일 웹을 같은 부품으로 만듭니다. 이후 페이지는 이 부품을 조립해 3일 안에 늘릴 수 있습니다.</p>
+
+    <div class="sys">
+      <div>
+        <div class="phone" role="img" aria-label="모바일 웹 히어로와 예약 화면">
+          <div class="bar"><b>LUMEN</b><span>☰</span></div>
+          <div class="ph-hero">
+            <p class="k">Acne &amp; Scar Clinic</p>
+            <h4>치료 계획을 먼저<br>설명합니다.</h4>
+            <p>20분 진료에서 시술 종류와 횟수, 예상 비용을 정리해 드립니다.</p>
+            <div class="ph-cta">온라인 예약 · 30초</div>
+          </div>
+          <div class="ph-stats">
+            <div><b>20분</b><span>진료</span></div>
+            <div><b>공개</b><span>비급여</span></div>
+            <div><b>30일</b><span>재진</span></div>
+          </div>
+          <div class="ph-list">
+            <p class="t">비급여 가격표</p>
+            <div class="r"><b>여드름 압출·진정</b><span>60,000원</span></div>
+            <div class="r"><b>PDT 광선 치료</b><span>120,000원</span></div>
+            <div class="r"><b>프락셀 레이저</b><span>250,000원</span></div>
+          </div>
+          <div class="ph-sticky">온라인 예약하기</div>
+        </div>
+        <p class="phone-cap">MOBILE WEB · 390px</p>
+      </div>
+
+      <div class="sys-right">
+        <div class="blk">
+          <h4>Color tokens</h4>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#12463e"></i><b>Deep green</b><span>#12463E</span></div>
+            <div class="swatch"><i style="background:#eee9dd"></i><b>Sand</b><span>#EEE9DD</span></div>
+            <div class="swatch"><i style="background:#a8823c"></i><b>Gold</b><span>#A8823C</span></div>
+            <div class="swatch"><i style="background:#17211d"></i><b>Ink</b><span>#17211D</span></div>
+            <div class="swatch"><i style="background:#f8f7f2"></i><b>Paper</b><span>#F8F7F2</span></div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4>Type scale</h4>
+          <div class="scale">
+            <div class="r"><span class="lbl">Display</span><span class="demo" style="font-size:26px;letter-spacing:-.04em;font-weight:600">치료 계획을 먼저</span><span class="px">40 / 24</span></div>
+            <div class="r"><span class="lbl">Title</span><span class="demo" style="font-size:18px;letter-spacing:-.02em;font-weight:600">비급여 가격표</span><span class="px">24 / 18</span></div>
+            <div class="r"><span class="lbl">Body</span><span class="demo" style="font-size:12.5px">20분 진료에서 시술 조합을 정리합니다</span><span class="px">14 / 12.5</span></div>
+            <div class="r"><span class="lbl">Caption</span><span class="demo" style="font-size:10px;color:#7b807a">2026년 12월 기준</span><span class="px">10</span></div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4>Components</h4>
+          <div class="comp">
+            <span class="b1">온라인 예약</span>
+            <span class="b2">가격표 보기</span>
+            <span class="bd">비급여</span>
+            <span class="in">이름</span>
+            <span class="card">여드름 압출·진정 · 60,000원</span>
+          </div>
+          <p class="sys-note">버튼은 화면당 하나의 주 행동만 채우고, 나머지는 테두리로 둡니다. 표는 항목·횟수·금액 3열로 고정해 페이지마다 같은 위치에 놓습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== COMPARISON ========== -->
   <section class="sect">
-    <p class="kicker">04 — Change log</p>
+    <p class="kicker">06 — Change log</p>
     <h2>무엇이 어떻게 바뀌었나</h2>
     <div class="cmp">
       <div class="row head"><span>항목</span><span>기존</span><span>리디자인</span></div>
