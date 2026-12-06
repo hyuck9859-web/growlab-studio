@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MORI — 약산성 클렌징 밤 | 리디자인 상세페이지 (가상 사례)</title>
+<meta name="description" content="가상 브랜드 MORI의 약산성 클렌징 밤 상세페이지. 비주얼 중심으로 다시 설계한 이커머스 상세페이지 샘플.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#f5f2ec;
+    --sheet:#fbf9f4;
+    --bone:#efeae0;
+    --ink:#191712;
+    --ink-2:#4a463d;
+    --muted:#8b8578;
+    --line:#ddd7c8;
+    --line-soft:#e8e3d6;
+    --forest:#1e2c24;
+    --sage:#5b6b52;
+    --clay:#a8542f;
+    --pad:clamp(20px,5.4vw,104px);
+    --max:1340px;
+    --serif:"Noto Serif KR",Georgia,serif;
+    --sans:"Noto Sans KR","Inter",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --latin:"Inter",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.8;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-x:hidden;
+  }
+  h1,h2,h3,h4,p,figure,blockquote{margin:0}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul,ol{margin:0;padding:0;list-style:none}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--forest);color:var(--paper)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .mono{font-family:var(--latin);font-variant-numeric:tabular-nums}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    padding:0 var(--pad);height:64px;
+    background:rgba(245,242,236,.86);
+    backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid rgba(221,215,200,.7);
+  }
+  .brand{font-family:var(--latin);font-size:13px;letter-spacing:.42em;font-weight:500}
+  .nav nav{display:flex;gap:30px;justify-self:center}
+  .nav nav a{font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);transition:color .2s}
+  .nav nav a:hover{color:var(--clay)}
+  .nav .util{justify-self:end;display:flex;align-items:center;gap:18px;font-family:var(--latin);font-size:10px;letter-spacing:.2em;color:var(--ink-2)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:min(94svh,920px);display:flex;align-items:flex-end;overflow:hidden;background:#cfd3c4}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 52%}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(97deg,rgba(245,242,236,.97) 0%,rgba(245,242,236,.88) 26%,rgba(245,242,236,.46) 47%,rgba(245,242,236,0) 66%),
+               linear-gradient(to top,rgba(245,242,236,.5) 0%,rgba(245,242,236,0) 26%);
+  }
+  .hero-copy{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(52px,8vh,96px)}
+  .hero-copy .inner{max-width:680px}
+  .eyebrow{font-family:var(--latin);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage);font-weight:500}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.1rem,4.9vw,4.35rem);line-height:1.3;letter-spacing:-.035em;
+    margin-top:22px;color:#141610;
+  }
+  .hero h1 em{font-style:normal;display:block}
+  .hero .lede{margin-top:22px;max-width:30em;font-size:clamp(14px,1.1vw,16px);line-height:1.85;color:var(--ink-2)}
+  .hero .hero-meta{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+  .hero .hero-meta span{font-family:var(--latin);font-size:11px;letter-spacing:.14em;color:var(--ink-2);padding-left:13px;position:relative}
+  .hero .hero-meta span::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--clay)}
+  .hero-cap{position:absolute;right:var(--pad);bottom:22px;z-index:2;font-family:var(--latin);font-size:9.5px;letter-spacing:.14em;color:#5f6656;opacity:.85}
+  .scroll{position:absolute;left:var(--pad);bottom:26px;z-index:2;font-family:var(--latin);font-size:9px;letter-spacing:.3em;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+  .scroll::after{content:"";width:34px;height:1px;background:currentColor;opacity:.5;animation:sweep 2.6s ease-in-out infinite}
+  @keyframes sweep{0%,100%{transform:translateX(0);opacity:.2}50%{transform:translateX(6px);opacity:.7}}
+  @media (prefers-reduced-motion:reduce){.scroll::after{animation:none}}
+
+  /* ---------- buy bar ---------- */
+  .buybar{position:sticky;top:64px;z-index:40;background:rgba(251,249,244,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .buybar .row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:28px;padding:18px var(--pad);max-width:var(--max);margin:0 auto}
+  .buybar .name{font-size:13px;letter-spacing:.01em;color:var(--ink-2)}
+  .buybar .name b{display:block;font-weight:500;color:var(--ink);font-size:14.5px;letter-spacing:-.01em}
+  .buybar .price{font-family:var(--latin);font-size:17px;font-weight:500;letter-spacing:-.01em}
+  .buybar .price small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.04em;color:var(--muted);font-weight:400;margin-top:1px}
+  .buybar .cta{display:inline-block;background:var(--forest);color:#f7f5ee;font-size:12.5px;letter-spacing:.04em;padding:12px 26px;font-weight:500;transition:background .2s}
+  .buybar .cta:hover{background:#101a14}
+
+  /* ---------- section base ---------- */
+  .sec{padding:clamp(72px,9.5vw,152px) 0}
+  .sec-head{max-width:660px}
+  .kicker{font-family:var(--latin);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:14px}
+  .kicker::after{content:"";height:1px;width:44px;background:currentColor;opacity:.4}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.65rem,3.1vw,2.85rem);line-height:1.38;letter-spacing:-.035em;margin-top:20px}
+  .body-copy{font-size:15.5px;line-height:1.95;color:var(--ink-2)}
+  .body-copy + .body-copy{margin-top:16px}
+  .fig{position:relative;overflow:hidden;background:var(--bone)}
+  .fig img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .fig:hover img{transform:scale(1.025)}
+  figcaption{font-family:var(--latin);font-size:9.5px;letter-spacing:.13em;color:var(--muted);margin-top:12px;display:flex;justify-content:space-between;gap:16px}
+  figcaption b{font-weight:500;color:var(--ink-2);letter-spacing:.05em}
+
+  /* ---------- split ---------- */
+  .split{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,4.4vw,72px);align-items:center}
+  .split .txt{grid-column:1 / span 5}
+  .split .visual{grid-column:6 / span 7}
+  .split.flip .txt{grid-column:8 / span 5;order:2}
+  .split.flip .visual{grid-column:1 / span 7;order:1}
+  .split .fig{aspect-ratio:1/1}
+
+  /* ---------- proof band ---------- */
+  .band{background:var(--forest);color:#e8e6da;padding:clamp(72px,9vw,140px) 0}
+  .band .kicker{color:#a9b79a}
+  .band h2{color:#f6f4ec}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(44px,5vw,72px);border-top:1px solid rgba(255,255,255,.18)}
+  .stats div{padding:34px 30px 30px 0;border-right:1px solid rgba(255,255,255,.14)}
+  .stats div:not(:first-child){padding-left:32px}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,3.6vw,3.6rem);line-height:1;letter-spacing:-.03em;color:#f6f4ec}
+  .stats b i{font-style:normal;font-size:.42em;letter-spacing:0;margin-left:6px;color:#a9b79a;font-family:var(--latin)}
+  .stats span{display:block;margin-top:14px;font-size:12.5px;line-height:1.7;color:#b9bfae;letter-spacing:.02em}
+
+  .ph{margin-top:clamp(48px,6vw,84px)}
+  .ph-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-family:var(--latin);font-size:10px;letter-spacing:.2em;color:#a9b79a}
+  .ph-track{position:relative;margin-top:26px;height:6px;background:linear-gradient(90deg,#c98c74 0%,#dcb893 26%,#d8d2ac 42%,#a8b894 58%,#7f9a92 72%,#6d8592 100%)}
+  .ph-track::after{content:"";position:absolute;inset:0;background:rgba(30,44,36,.18)}
+  .ph-mark{position:absolute;left:34.6%;top:-26px;transform:translateX(-50%);text-align:center}
+  .ph-mark b{display:block;font-family:var(--latin);font-size:13px;letter-spacing:.02em;color:#f6f4ec;font-weight:600}
+  .ph-mark::after{content:"";position:absolute;left:50%;top:20px;width:1px;height:22px;background:#f6f4ec}
+  .ph-mark i{position:absolute;left:50%;top:39px;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:#f6f4ec;box-shadow:0 0 0 4px rgba(246,244,236,.2)}
+  .ph-scale{display:flex;justify-content:space-between;margin-top:24px;font-family:var(--latin);font-size:9.5px;letter-spacing:.14em;color:#8f9a83}
+  .ph-note{margin-top:30px;font-size:12px;line-height:1.8;color:#98a28c;max-width:52em}
+
+  .comp{margin-top:clamp(44px,5vw,68px);border-top:1px solid rgba(255,255,255,.16)}
+  .comp .r{display:grid;grid-template-columns:150px 1fr 74px;gap:26px;align-items:center;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .comp .r b{font-weight:400;font-size:13.5px;color:#eceae0;letter-spacing:.01em}
+  .comp .r em{font-style:normal;font-size:11.5px;color:#9aa48d;display:block;margin-top:2px}
+  .comp .track{height:3px;background:rgba(255,255,255,.14);position:relative}
+  .comp .track i{position:absolute;left:0;top:0;height:100%;background:#cfd6bc;display:block}
+  .comp .r:nth-child(3) .track i{background:#c9a98e}
+  .comp .r:nth-child(4) .track i{background:#9db0a4}
+  .comp .r .pct{font-family:var(--latin);font-size:13px;text-align:right;color:#cfd6bc;letter-spacing:.02em}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;gap:0;border-top:1px solid var(--line)}
+  .steps li{display:grid;grid-template-columns:64px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+  .steps .n{font-family:var(--latin);font-size:11px;letter-spacing:.16em;color:var(--clay);padding-top:5px}
+  .steps h3{font-size:15px;font-weight:500;letter-spacing:-.01em}
+  .steps p{margin-top:6px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+  .split .fig.tall{aspect-ratio:4/5}
+
+  /* ---------- quotes ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);margin-top:clamp(40px,5vw,64px)}
+  .quotes figure{background:var(--sheet);border:1px solid var(--line-soft);padding:clamp(26px,2.6vw,38px);display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
+  .quotes .stars{font-size:10px;letter-spacing:.32em;color:var(--clay)}
+  .quotes blockquote{margin:20px 0 0;font-family:var(--serif);font-size:15.5px;line-height:1.85;letter-spacing:-.02em;color:#23251d}
+  .quotes figcaption{margin-top:26px;display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
+  .quotes figcaption b{font-family:var(--latin);font-weight:500;color:var(--ink-2);letter-spacing:.08em;font-size:9.5px}
+
+  /* ---------- buy ---------- */
+  .buy{background:var(--bone)}
+  .buy-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,4vw,64px)}
+  .buy-grid .visual{grid-column:1 / span 6}
+  .buy-grid .panel{grid-column:8 / span 5;align-self:center}
+  .buy-grid .fig{aspect-ratio:4/5}
+  .opt-group{margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+  .opt-group .lbl{font-family:var(--latin);font-size:9.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .opts span{border:1px solid #c9c2b0;padding:12px 18px;font-size:12.5px;color:var(--ink-2);line-height:1.4;transition:border-color .2s,background .2s}
+  .opts span b{display:block;font-family:var(--latin);font-weight:500;font-size:12px;color:var(--ink);letter-spacing:.01em}
+  .opts span.on{border-color:var(--forest);background:var(--forest);color:#f6f4ec}
+  .opts span.on b{color:#f6f4ec}
+  .buy .amount{display:flex;align-items:baseline;justify-content:space-between;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+  .buy .amount span{font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+  .buy .amount b{font-family:var(--latin);font-size:26px;font-weight:500;letter-spacing:-.02em}
+  .buy .cta{display:block;text-align:center;background:var(--forest);color:#f7f5ee;padding:19px 0;margin-top:22px;font-size:13.5px;letter-spacing:.06em;font-weight:500;transition:background .2s}
+  .buy .cta:hover{background:#101a14}
+  .buy .cta-sub{display:block;text-align:center;border:1px solid #c9c2b0;padding:16px 0;margin-top:8px;font-size:12.5px;letter-spacing:.04em;color:var(--ink-2)}
+  .buy .fine{margin-top:20px;font-size:11.5px;line-height:1.95;color:var(--muted)}
+  .buy .fine b{font-weight:500;color:var(--ink-2)}
+
+  .spec{margin-top:clamp(48px,5vw,72px);border-top:1px solid var(--line)}
+  .spec .r{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-2)}
+  .spec .r b{font-weight:400;color:var(--muted);letter-spacing:.04em}
+
+  /* ---------- footer ---------- */
+  .pagefoot{background:var(--forest);color:#c6cdbc;padding:clamp(56px,6vw,84px) 0 40px}
+  .pagefoot .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .pagefoot .mark{font-family:var(--latin);font-size:clamp(1.6rem,2.6vw,2.4rem);letter-spacing:.5em;color:#f6f4ec;font-weight:300}
+  .pagefoot .claim{font-family:var(--serif);font-size:12.5px;color:#a9b79a;letter-spacing:.02em;margin-top:10px}
+  .pagefoot .links{display:flex;gap:22px;font-size:11px;letter-spacing:.08em;color:#98a28c}
+  .pagefoot .bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;font-family:var(--latin);font-size:9.5px;letter-spacing:.12em;color:#7f8a76}
+  .pagefoot .bottom p{max-width:56em;line-height:1.9;font-family:var(--sans);letter-spacing:0;font-size:10.5px;color:#8e9885}
+
+  .mobilebar{display:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .split{grid-template-columns:1fr;gap:38px}
+    .split .txt,.split .visual,.split.flip .txt,.split.flip .visual{grid-column:1/-1;order:0}
+    .split .fig,.split .fig.tall{aspect-ratio:4/3}
+    .buy-grid{grid-template-columns:1fr;gap:36px}
+    .buy-grid .visual,.buy-grid .panel{grid-column:1/-1}
+    .buy-grid .fig{aspect-ratio:4/3}
+    .quotes{grid-template-columns:1fr}
+    .stats div{padding:26px 18px 24px 0}
+    .stats div:not(:first-child){padding-left:18px}
+    .comp .r{grid-template-columns:110px 1fr 58px;gap:16px}
+  }
+  @media (max-width:760px){
+    body{font-size:15px}
+    .nav{grid-template-columns:1fr auto;height:56px}
+    .nav nav{display:none}
+    .buybar{display:none}
+    .hero{min-height:88svh;align-items:flex-end}
+    .hero img{object-position:70% 46%}
+    .hero::after{background:linear-gradient(to top,rgba(245,242,236,.98) 6%,rgba(245,242,236,.86) 32%,rgba(245,242,236,.12) 62%,rgba(245,242,236,0) 78%)}
+    .hero-copy{padding-bottom:96px}
+    .hero h1{margin-top:16px}
+    .hero .lede{margin-top:16px;font-size:14px}
+    .hero .hero-meta{gap:18px;margin-top:22px}
+    .hero-cap,.scroll{display:none}
+    .stats{grid-template-columns:1fr;border-top:1px solid rgba(255,255,255,.18)}
+    .stats div{border-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding:24px 0!important}
+    .stats div:last-child{border-bottom:0}
+    .stats b{font-size:2.4rem}
+    .stats span{margin-top:8px}
+    .ph-mark b{font-size:11px}
+    .comp .r{grid-template-columns:1fr 52px;gap:8px 12px}
+    .comp .r b{grid-column:1/-1}
+    .comp .r .track{grid-column:1/2}
+    .comp .r .pct{grid-column:2/3;text-align:right}
+    .steps li{grid-template-columns:44px 1fr;gap:14px}
+    .quotes figure{min-height:0}
+    .pagefoot{padding-bottom:104px}
+    .mobilebar{
+      display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
+      padding:12px 18px;background:rgba(251,249,244,.97);border-top:1px solid var(--line);
+      backdrop-filter:blur(12px);
+    }
+    .mobilebar .p{font-family:var(--latin);font-size:15px;font-weight:500}
+    .mobilebar .p small{display:block;font-family:var(--sans);font-size:10px;color:var(--muted);font-weight:400}
+    .mobilebar a{background:var(--forest);color:#f7f5ee;font-size:12.5px;padding:12px 20px;letter-spacing:.03em}
+  }
+
+  /* ---------- print (A4, proposal attachment) ---------- */
+  @page{size:A4;margin:0}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;font-size:10.5pt}
+    .nav,.buybar,.mobilebar,.scroll,.hero-cap{display:none!important}
+    .hero{min-height:0;height:150mm;display:flex;align-items:flex-end;page-break-after:always;break-after:page}
+    .hero-copy{padding:0 18mm 16mm}
+    .hero h1{font-size:34pt;margin-top:8mm}
+    .hero .lede{font-size:10pt;margin-top:6mm;max-width:34em}
+    .sec{padding:16mm 0;break-inside:avoid;page-break-inside:avoid}
+    .wrap{padding:0 18mm;max-width:none}
+    .band{padding:16mm 0}
+    .split,.buy-grid{display:block}
+    .split .fig,.buy-grid .fig{margin-top:8mm;aspect-ratio:16/10}
+    .split .txt,.split .panel{margin-bottom:2mm}
+    .steps{break-inside:avoid}
+    .quotes{grid-template-columns:1fr;gap:4mm}
+    .quotes figure{min-height:0;padding:6mm 7mm}
+    .pagefoot{padding:12mm 18mm;break-before:avoid}
+    .fig img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">MORI</a>
+  <nav>
+    <a href="#why">밤 클렌저</a>
+    <a href="#proof">성분</a>
+    <a href="#how">사용법</a>
+    <a href="#review">후기</a>
+  </nav>
+  <div class="util"><span>SEARCH</span><span>CART 0</span></div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="MORI 약산성 클렌징 밤">
+    <img src="../assets/design/mori-hero.jpg" alt="트래버틴 받침 위에 놓인 매트 세라믹 클렌징 밤 용기와 물방울" fetchpriority="high">
+    <div class="hero-copy">
+      <div class="inner">
+        <p class="eyebrow">Balm cleanser · pH 5.5 · 90g</p>
+        <h1><em>메이크업은 지우고,</em><em>피부막은 남깁니다.</em></h1>
+        <p class="lede">기름을 기름으로 녹이는 밤. 문지르지 않아도 선크림과 마스카라가 풀리고, 세안 후에 당김이 남지 않습니다.</p>
+        <div class="hero-meta">
+          <span>OIL 72%</span>
+          <span>FRAGRANCE 0%</span>
+          <span>90g · 약 3개월</span>
+        </div>
+      </div>
+    </div>
+    <p class="hero-cap">가상 제품 이미지 — MORI BALM CLEANSER</p>
+    <span class="scroll" aria-hidden="true">SCROLL</span>
+  </section>
+
+  <!-- BUY BAR -->
+  <div class="buybar">
+    <div class="row">
+      <p class="name"><b>MORI 약산성 클렌징 밤</b>기름을 기름으로 녹이는 데일리 밤 클렌저 · 90g</p>
+      <p class="price">32,000원<small>무료배송 · 당일 출고</small></p>
+      <a class="cta" href="#buy">장바구니 담기</a>
+    </div>
+  </div>
+
+  <!-- 01 WHY -->
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="split flip">
+        <div class="txt">
+          <p class="kicker">01 — Why balm</p>
+          <h2>문지르지 않아도,<br>지워집니다.</h2>
+          <p class="body-copy" style="margin-top:26px">크림 타입은 물에 잘 풀리지 않아 눈가를 여러 번 문지르게 됩니다. 밤은 체온에 녹아 메이크업을 ‘녹이는’ 방식이라 마찰이 적습니다.</p>
+          <p class="body-copy">대신 잔여감이 남기 쉬워, 물에 닿는 순간 우유처럼 풀리는 유화 설계가 필요합니다. MORI는 그 두 가지를 함께 맞췄습니다.</p>
+        </div>
+        <figure class="visual">
+          <div class="fig"><img src="../assets/design/mori-texture.jpg" alt="스패출러로 덜어낸 밤 제형의 매크로 클로즈업" loading="lazy"></div>
+          <figcaption><b>Oil 72%</b> 스패출러로 덜어낸 제형의 단면</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 PROOF -->
+  <section class="band" id="proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">02 — What we measure</p>
+        <h2>감이 아니라, 숫자로<br>말합니다.</h2>
+      </div>
+
+      <div class="stats">
+        <div><b>5.5<i>pH</i></b><span>피부 본연의 산도에 맞춘 약산성</span></div>
+        <div><b>0.00<i>지수</i></b><span>1차 인체적용시험 자극 결과 (가상 예시)</span></div>
+        <div><b>90<i>g</i></b><span>1일 1회 사용 기준 약 3개월</span></div>
+      </div>
+
+      <div class="ph">
+        <div class="ph-head"><span>ACIDITY SCALE</span><span>pH 1 — 14</span></div>
+        <div class="ph-track">
+          <div class="ph-mark"><b>5.5</b><i></i></div>
+        </div>
+        <div class="ph-scale"><span>1</span><span>4</span><span>7</span><span>10</span><span>14</span></div>
+        <p class="ph-note">세안 후 피부는 알칼리로 기웁니다. 같은 약산성으로 맞춰 두면 세안 직후의 당김이 줄어듭니다. 모든 피부에 같은 결과를 보장하지는 않습니다.</p>
+      </div>
+
+      <div class="comp">
+        <div class="r">
+          <div><b>식물성 오일</b><em>녹이는 힘</em></div>
+          <div class="track"><i style="width:72%"></i></div>
+          <span class="pct">72%</span>
+        </div>
+        <div class="r">
+          <div><b>유화제</b><em>헹구는 힘</em></div>
+          <div class="track"><i style="width:18%"></i></div>
+          <span class="pct">18%</span>
+        </div>
+        <div class="r">
+          <div><b>보습막 성분</b><em>남기는 힘</em></div>
+          <div class="track"><i style="width:10%"></i></div>
+          <span class="pct">10%</span>
+        </div>
+        <div class="r">
+          <div><b>향료 · 색소</b><em>넣지 않았습니다</em></div>
+          <div class="track"><i style="width:0%"></i></div>
+          <span class="pct">0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 HOW -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="split">
+        <figure class="visual">
+          <div class="fig tall"><img src="../assets/design/mori-mood.jpg" alt="아침 빛 아래에서 스패출러로 밤을 덜어내는 손" loading="lazy"></div>
+          <figcaption><b>Morning routine</b> 마른 손, 마른 얼굴에서 시작합니다</figcaption>
+        </figure>
+        <div class="txt">
+          <p class="kicker">03 — How to use</p>
+          <h2>마른 손,<br>30초, 미온수.</h2>
+          <ol class="steps" style="margin-top:34px">
+            <li>
+              <span class="n">STEP 01</span>
+              <div><h3>마른 손에 1~2스푼</h3><p>스패출러로 덜어 마른 얼굴에 30초 녹입니다. 손이 젖어 있으면 밤이 먼저 풀려 힘이 빠집니다.</p></div>
+            </li>
+            <li>
+              <span class="n">STEP 02</span>
+              <div><h3>미온수로 유화</h3><p>손에 물을 묻혀 얼굴 전체를 원을 그리며 30초. 제형이 우유처럼 풀리면 헹굴 준비가 끝난 것입니다.</p></div>
+            </li>
+            <li>
+              <span class="n">STEP 03</span>
+              <div><h3>헹구고 마무리</h3><p>미온수로 충분히 헹군 뒤, 토너로 남은 유분감을 정리합니다. 이중 세안은 하지 않습니다.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 REVIEW -->
+  <section class="sec" id="review" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">04 — After use</p>
+        <h2>먼저 써 본 사람들</h2>
+      </div>
+      <div class="quotes">
+        <figure>
+          <div>
+            <p class="stars" aria-label="별점 5점">★★★★★</p>
+            <blockquote>“세안 후 당김이 없어서 아침에도 씁니다. 밤 타입은 처음인데 생각보다 가볍습니다.”</blockquote>
+          </div>
+          <figcaption><b>구매 인증</b> · 30대 · 2회 구매</figcaption>
+        </figure>
+        <figure>
+          <div>
+            <p class="stars" aria-label="별점 5점">★★★★★</p>
+            <blockquote>“마스카라가 한 번에 지워집니다. 눈가를 덜 문질러도 돼서 좋습니다.”</blockquote>
+          </div>
+          <figcaption><b>구매 인증</b> · 20대 · 1회 구매</figcaption>
+        </figure>
+        <figure>
+          <div>
+            <p class="stars" aria-label="별점 5점">★★★★★</p>
+            <blockquote>“향이 거의 없어서 아이와 함께 씁니다. 유화가 빨라 헹굼이 짧습니다.”</blockquote>
+          </div>
+          <figcaption><b>구매 인증</b> · 40대 · 3회 구매</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 BUY -->
+  <section class="sec buy" id="buy">
+    <div class="wrap">
+      <div class="buy-grid">
+        <figure class="visual">
+          <div class="fig"><img src="../assets/design/mori-pack.jpg" alt="린넨 위에 놓인 클렌징 밤 용기와 종이 패키지, 스패출러" loading="lazy"></div>
+          <figcaption><b>Package</b> 세라믹 용기 · 종이 패키지 · 스테인리스 스패출러</figcaption>
+        </figure>
+        <div class="panel">
+          <p class="kicker">05 — Choose</p>
+          <h2>용량을 고르세요</h2>
+          <p class="body-copy" style="margin-top:16px;font-size:13.5px">처음이라면 90g, 이미 쓰고 있다면 180g. 같은 제형, 같은 산도입니다.</p>
+
+          <div class="opt-group">
+            <p class="lbl">Size</p>
+            <div class="opts">
+              <span class="on"><b>90g</b>32,000원</span>
+              <span><b>180g</b>54,000원 · 10,000원 절약</span>
+            </div>
+          </div>
+
+          <div class="amount"><span>결제 금액 · 무료배송</span><b>32,000원</b></div>
+          <a class="cta" href="#buy">장바구니 담기</a>
+          <a class="cta-sub" href="#buy">바로 구매하기</a>
+          <p class="fine"><b>평일 오후 2시 이전</b> 주문 시 당일 출고 · 무료배송<br>수령 후 7일 이내 교환·반품 · 단순 변심 시 왕복 배송비 부담</p>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="r"><b>용량</b><span>90g / 180g</span></div>
+        <div class="r"><b>제형</b><span>오일 밤 (유화형)</span></div>
+        <div class="r"><b>피부 타입</b><span>모든 피부 · 민감성 사용 가능</span></div>
+        <div class="r"><b>사용기한</b><span>제조일로부터 30개월 / 개봉 후 12개월</span></div>
+        <div class="r"><b>제조국</b><span>대한민국</span></div>
+        <div class="r"><b>전성분</b><span>상세 이미지 참조 (가상 예시)</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pagefoot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="mark">MORI</p>
+        <p class="claim">씻어낸 뒤에 남는 것.</p>
+      </div>
+      <div class="links"><span>이용약관</span><span>배송·교환</span><span>전성분</span><span>고객 문의</span></div>
+    </div>
+    <div class="bottom">
+      <p>본 페이지는 가상 브랜드 MORI로 제작한 디자인 샘플입니다. 실존 브랜드·인물·수치와 무관하며, 실제 판매되는 제품이 아닙니다.</p>
+      <span>DESIGNED BY GROWLAB STUDIO</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <p class="p">32,000원<small>무료배송 · 당일 출고</small></p>
+  <a href="#buy">장바구니 담기</a>
+</div>
+
+</body>
+</html>
