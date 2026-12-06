@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>샘플 01 — 이커머스 상세페이지 리디자인 (가상 브랜드 MORI) | 그로우랩스튜디오</title>
+<meta name="description" content="같은 제품, 같은 사진으로 상세페이지 한 장을 다시 짠 비포·애프터. 가상 브랜드 MORI 약산성 클렌징 밤 사례.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f2f0eb; --sheet:#fbfaf7; --ink:#15140f; --ink2:#3a3833; --muted:#79766d;
+    --line:#dcd8cd; --line2:#e8e4da;
+    --sage:#33402f; --sage-l:#dfe6d7; --terra:#b4502c; --bone:#efece3;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans KR","Inter","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  img{display:block;max-width:100%}
+  .sheet{width:1200px;margin:0 auto;background:var(--sheet);padding:0 0 64px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .pad{padding-left:56px;padding-right:56px}
+  .mono{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums}
+
+  /* ---------- cover ---------- */
+  .cover{position:relative;padding:48px 56px 40px;background:var(--sheet);overflow:hidden}
+  .cover-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:12px}
+  .cover-top .idx{font-family:"Inter";font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .cover-top .meta{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+  .cover h1{font-family:"Inter","Noto Sans KR";font-size:54px;line-height:1.12;letter-spacing:-.045em;font-weight:600;margin-top:34px;max-width:15em}
+  .cover .sub{margin-top:18px;font-size:15px;line-height:1.8;color:var(--ink2);max-width:40em}
+  .cover .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+  .cover .pair .mini{height:326px;overflow:hidden;position:relative;border:1px solid var(--line);background:#fff}
+  .cover .pair .mini::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(to bottom,rgba(251,250,247,0),rgba(251,250,247,.96))}
+  .mini-label{position:absolute;top:10px;left:10px;z-index:3;font-family:"Inter";font-size:9.5px;font-weight:700;letter-spacing:.16em;padding:4px 7px;background:var(--ink);color:#fff}
+  .mini-label.after{background:var(--sage)}
+
+  /* ---------- mini before (dense store template) ---------- */
+  .mb{font-family:"Noto Sans KR",sans-serif;background:#fff}
+  .mb .red{background:#ef2f26;color:#fff;text-align:center;font-size:8px;font-weight:700;padding:3px 0;letter-spacing:.02em}
+  .mb .ttl{padding:8px 10px 6px;border-bottom:1px solid #eee}
+  .mb .ttl b{display:block;font-size:9.5px;line-height:1.45;font-weight:700;color:#111}
+  .mb .ttl span{display:block;font-size:7.5px;color:#888;margin-top:2px}
+  .mb .badges{display:flex;gap:3px;padding:6px 10px}
+  .mb .badges i{font-style:normal;font-size:6.5px;font-weight:700;padding:2px 4px;background:#f2f2f2;color:#555;border:1px solid #e5e5e5}
+  .mb .badges i.y{background:#ffd400;color:#333;border-color:#e8bf00}
+  .mb .price{padding:2px 10px 8px;display:flex;align-items:baseline;gap:5px}
+  .mb .price s{font-size:7px;color:#bbb}
+  .mb .price em{font-style:normal;font-size:16px;font-weight:800;color:#ef2f26}
+  .mb .banner{margin:0 0 2px;background:linear-gradient(100deg,#ffe9a8,#ffd0d0);padding:9px 10px;font-size:7.5px;font-weight:700;color:#7a2b1c;letter-spacing:.02em}
+  .mb .banner.b2{background:linear-gradient(100deg,#d9e6ff,#e7d9ff);color:#2b2b6e}
+ .mb .banner.b3{background:#ef2f26;color:#fff;text-align:center;font-size:8px;letter-spacing:.06em}
+  .mb .body{padding:8px 10px;font-size:7px;line-height:1.85;color:#444}
+  .mb .body b{color:#ef2f26}
+  .mb .body .cap{display:block;text-align:center;font-size:6.5px;color:#999;margin:6px 0}
+  .mb .rowbtn{margin:6px 10px;background:#ef2f26;color:#fff;text-align:center;font-size:8px;font-weight:700;padding:5px 0}
+  .mb .tbl{margin:6px 10px;border-top:1px solid #eee;font-size:6.5px;color:#777}
+  .mb .tbl div{display:flex;justify-content:space-between;padding:2.5px 0;border-bottom:1px solid #f4f4f4}
+
+  /* ---------- mini after ---------- */
+  .ma{background:#fbfaf4;font-family:"Noto Sans KR",sans-serif}
+  .ma .nav{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;border-bottom:1px solid #e2ddd0}
+  .ma .nav b{font-family:"Inter";font-size:8.5px;letter-spacing:.28em;font-weight:600}
+  .ma .nav span{font-size:6.5px;color:#8b877b;letter-spacing:.05em}
+  .ma .vis{height:118px;background:
+      radial-gradient(120% 90% at 70% 10%, #e7ecdf 0%, #d9e2cf 45%, #cfd9c4 100%);
+      position:relative;overflow:hidden}
+  .ma .vis .jar{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:104px;height:74px;background:linear-gradient(160deg,#fdfcf8,#e9e4d6);border-radius:6px 6px 9px 9px;box-shadow:0 10px 18px rgba(52,64,47,.16)}
+  .ma .vis .jar::before{content:"";position:absolute;left:-3px;right:-3px;top:-9px;height:13px;background:#2f3a2c;border-radius:3px}
+  .ma .vis .jar::after{content:"MORI";position:absolute;left:0;right:0;top:30px;text-align:center;font-family:"Inter";font-size:7.5px;letter-spacing:.3em;color:#6d6a5f}
+  .ma .vis .cap{position:absolute;left:16px;bottom:10px;font-size:6px;letter-spacing:.08em;color:#5d6653}
+  .ma .hero{padding:14px 16px 12px}
+  .ma .hero .k{font-family:"Inter";font-size:6.5px;letter-spacing:.2em;color:#7c8474;text-transform:uppercase}
+  .ma .hero h4{font-size:15px;line-height:1.4;letter-spacing:-.03em;font-weight:700;margin-top:6px;color:#1d221a}
+  .ma .hero p{font-size:7.5px;color:#6b6f62;margin-top:5px;line-height:1.7}
+  .ma .proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ddd8c8;border-bottom:1px solid #ddd8c8;margin-top:10px}
+  .ma .proof div{padding:7px 8px;border-left:1px solid #e6e1d2;text-align:center}
+  .ma .proof div:first-child{border-left:0}
+  .ma .proof b{display:block;font-family:"Inter";font-size:11px;font-weight:600;color:#2f3a2c;letter-spacing:-.02em}
+  .ma .proof span{display:block;font-size:5.8px;color:#8b877b;margin-top:1px;letter-spacing:.02em}
+  .ma .sec{padding:10px 16px}
+  .ma .sec .h{font-size:7px;font-weight:700;letter-spacing:.02em;color:#2f3a2c}
+  .ma .ing{margin-top:6px;font-size:6.4px;color:#5f6357}
+  .ma .ing div{display:flex;gap:6px;padding:3px 0;border-bottom:1px solid #eae6d9}
+  .ma .ing div b{width:52px;flex:none;font-weight:600;color:#2f3a2c}
+  .ma .ing div span{flex:1}
+  .ma .ing div i{font-style:normal;font-family:"Inter";width:34px;text-align:right;color:#8b877b}
+  .ma .steps{display:flex;gap:8px;margin-top:6px}
+  .ma .steps div{flex:1;font-size:6.2px;color:#5f6357;line-height:1.6}
+  .ma .steps em{display:block;font-style:normal;font-family:"Inter";font-size:6px;letter-spacing:.1em;color:#b4502c;margin-bottom:2px}
+  .ma .rev{margin-top:2px;border-top:1px solid #ddd8c8;padding-top:7px;font-size:6.3px;color:#55594d;line-height:1.7}
+  .ma .rev b{display:block;font-size:6.6px;color:#2f3a2c;margin-bottom:2px}
+  .ma .buy{position:relative;padding:9px 16px 12px;background:#f4f2e9;border-top:1px solid #ddd8c8}
+  .ma .buy .opt{display:flex;gap:5px;font-size:6.2px}
+  .ma .buy .opt span{border:1px solid #c9c4b4;padding:2px 6px;color:#5f6357}
+  .ma .buy .opt span.on{border-color:#2f3a2c;background:#2f3a2c;color:#fff}
+  .ma .buy .cta{margin-top:7px;background:#2f3a2c;color:#fff;text-align:center;font-size:8px;font-weight:700;padding:7px 0;letter-spacing:.02em}
+  .ma .buy .fine{margin-top:4px;font-size:5.6px;color:#8b877b;text-align:center}
+
+  /* ---------- section scaffolding ---------- */
+  .sect{padding:44px 56px 0;border-top:1px solid var(--line);margin-top:44px}
+  .sect:first-of-type{}
+  .sect .kicker{font-family:"Inter";font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .sect h2{font-size:26px;letter-spacing:-.035em;line-height:1.35;font-weight:600;margin-top:10px}
+  .sect .lede{margin-top:10px;font-size:13.5px;color:var(--ink2);max-width:52em;line-height:1.8}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+  .grid3 h3{font-size:13px;font-weight:700;letter-spacing:-.01em;padding-top:12px;border-top:1px solid var(--ink)}
+  .grid3 p{margin-top:7px;font-size:12.5px;line-height:1.78;color:var(--ink2)}
+  .grid3 .n{font-family:"Inter";font-size:9.5px;letter-spacing:.16em;color:var(--terra);font-weight:700}
+
+  /* ---------- before / after stage ---------- */
+  .stage{display:grid;grid-template-columns:640px 1fr;gap:40px;margin-top:30px;align-items:start}
+  .stage.flip{grid-template-columns:1fr 640px}
+  .art{border:1px solid var(--line);background:#fff;position:relative}
+  .art-tag{position:absolute;top:-1px;left:-1px;z-index:4;font-family:"Inter";font-size:10px;font-weight:700;letter-spacing:.18em;padding:6px 10px;color:#fff;background:#9c9a92}
+  .art-tag.after{background:var(--sage)}
+  .notes{padding-top:36px}
+  .notes .nt{padding:14px 0 14px 34px;border-top:1px solid var(--line2);position:relative;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+  .notes .nt:first-child{border-top:0}
+  .notes .nt b{display:block;color:var(--ink);font-weight:700;margin-bottom:3px;font-size:12.8px}
+  .notes .nt .num{position:absolute;left:0;top:15px;font-family:"Inter";font-size:10px;font-weight:700;color:var(--terra);letter-spacing:.05em}
+
+  /* ---------- full detail page (after) ---------- */
+  .page-after{background:#fbfaf4;border:1px solid var(--line)}
+  .pa-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 30px;border-bottom:1px solid #e3ded0}
+  .pa-nav b{font-family:"Inter";font-size:12px;letter-spacing:.34em;font-weight:600}
+  .pa-nav span{font-size:10.5px;color:#8b877b;letter-spacing:.04em}
+  .pa-nav .menu{display:flex;gap:18px;font-size:10.5px;color:#5f6357}
+  .pa-hero{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #e3ded0}
+  .pa-hero .copy{padding:44px 34px 40px}
+  .pa-hero .k{font-family:"Inter";font-size:9.5px;letter-spacing:.22em;color:#7c8474;text-transform:uppercase}
+  .pa-hero h3{font-size:30px;line-height:1.32;letter-spacing:-.04em;font-weight:700;margin-top:14px;color:#1d221a}
+  .pa-hero p{font-size:12.5px;line-height:1.85;color:#6b6f62;margin-top:12px;max-width:22em}
+  .pa-hero .mini-proof{display:flex;gap:16px;margin-top:22px;font-size:10.5px;color:#4a5044}
+  .pa-hero .mini-proof b{font-family:"Inter";font-weight:600}
+  .pa-vis{position:relative;background:radial-gradient(120% 95% at 68% 8%,#eaf0e1 0%,#dbe5d0 46%,#ccd8c1 100%);overflow:hidden}
+  .pa-vis .jar{position:absolute;left:50%;top:58px;transform:translateX(-50%);width:196px;height:138px;background:linear-gradient(160deg,#fffdf8,#e7e1d2);border-radius:10px 10px 16px 16px;box-shadow:0 22px 34px rgba(52,64,47,.18)}
+  .pa-vis .jar::before{content:"";position:absolute;left:-5px;right:-5px;top:-16px;height:24px;background:#2f3a2c;border-radius:5px}
+  .pa-vis .jar::after{content:"MORI";position:absolute;left:0;right:0;top:58px;text-align:center;font-family:"Inter";font-size:12px;letter-spacing:.34em;color:#6d6a5f}
+  .pa-vis .stamp{position:absolute;left:24px;bottom:20px;font-size:9px;letter-spacing:.1em;color:#5d6653}
+  .pa-proof{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #e3ded0}
+  .pa-proof div{padding:20px 26px;border-left:1px solid #e6e1d2}
+  .pa-proof div:first-child{border-left:0}
+  .pa-proof b{display:block;font-family:"Inter";font-size:22px;font-weight:600;letter-spacing:-.03em;color:#2f3a2c}
+  .pa-proof span{display:block;font-size:10.5px;color:#8b877b;margin-top:4px;line-height:1.5}
+  .pa-block{padding:34px 34px 30px;border-bottom:1px solid #e6e1d2}
+  .pa-block h4{font-size:15px;font-weight:700;letter-spacing:-.02em;color:#2f3a2c;display:flex;align-items:baseline;gap:10px}
+  .pa-block h4 i{font-style:normal;font-family:"Inter";font-size:9.5px;letter-spacing:.16em;color:#b4502c}
+  .pa-block .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:16px;font-size:11.5px;line-height:1.9;color:#5f6357}
+  .pa-table{margin-top:14px;font-size:11.5px;color:#5f6357;border-top:1px solid #cfcabb}
+  .pa-table .r{display:grid;grid-template-columns:120px 1fr 64px;gap:12px;padding:10px 0;border-bottom:1px solid #e6e1d2;align-items:baseline}
+  .pa-table .r b{font-weight:600;color:#2f3a2c}
+  .pa-table .r i{font-style:normal;font-family:"Inter";text-align:right;color:#8b877b}
+  .pa-table .hd{font-family:"Inter";font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a5a194;padding:8px 0 6px;border-bottom:1px solid #cfcabb}
+  .pa-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:14px}
+  .pa-steps div{font-size:11.5px;line-height:1.8;color:#5f6357;padding-top:10px;border-top:1px solid #cfcabb}
+  .pa-steps em{display:block;font-style:normal;font-family:"Inter";font-size:9px;letter-spacing:.14em;color:#b4502c;margin-bottom:5px}
+  .pa-steps b{display:block;color:#2f3a2c;font-size:12px;margin-bottom:2px}
+  .pa-rev{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+  .pa-rev div{border:1px solid #ddd8c8;background:#f7f5ec;padding:16px 18px}
+  .pa-rev .st{font-family:"Inter";font-size:10px;color:#b4502c;letter-spacing:.12em}
+  .pa-rev p{font-size:11.5px;line-height:1.85;color:#4a5044;margin-top:8px}
+  .pa-rev span{display:block;font-size:10px;color:#8b877b;margin-top:10px}
+  .pa-buy{display:grid;grid-template-columns:1fr 260px;gap:24px;align-items:end;padding:26px 34px;background:#f4f2e9}
+  .pa-buy .opt{font-size:11px;color:#5f6357}
+  .pa-buy .opt b{display:block;color:#2f3a2c;margin-bottom:8px;font-size:11.5px}
+  .pa-buy .opt span{display:inline-block;border:1px solid #c9c4b4;padding:6px 12px;margin-right:6px}
+  .pa-buy .opt span.on{border-color:#2f3a2c;background:#2f3a2c;color:#fff}
+  .pa-buy .cta{background:#2f3a2c;color:#fff;text-align:center;padding:14px 0;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+  .pa-buy .fine{margin-top:8px;font-size:9.5px;color:#8b877b;text-align:center;line-height:1.6}
+
+  /* ---------- comparison ---------- */
+  .cmp{margin-top:26px;border-top:1px solid var(--ink)}
+  .cmp .row{display:grid;grid-template-columns:150px 1fr 1fr;gap:24px;padding:15px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+  .cmp .row.head{border-bottom:1px solid var(--ink);padding:8px 0}
+  .cmp .row.head span{font-family:"Inter";font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .cmp .item{font-size:12.5px;font-weight:700;color:var(--ink)}
+  .cmp .b{font-size:12.2px;color:var(--muted);line-height:1.75}
+  .cmp .a{font-size:12.2px;color:var(--ink2);line-height:1.75}
+  .cmp .a b{color:var(--sage);font-weight:700}
+
+  /* ---------- footer ---------- */
+  .end{margin-top:52px;padding:26px 56px 0;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted)}
+  .end b{font-family:"Inter";font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  .disclaim{font-size:10.5px;color:#9a968b;line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ========== COVER (portfolio card) ========== -->
+  <section class="cover" id="cover">
+    <div class="cover-top">
+      <p class="idx">Sample 01 — E-commerce Detail Page</p>
+      <p class="meta">가상 브랜드 MORI · 약산성 클렌징 밤 · 2만px · 작업 5일 · Before / After</p>
+    </div>
+    <h1>구매 버튼은 그대로,<br>순서를 바꿨습니다.</h1>
+    <p class="sub">같은 제품, 같은 사진, 같은 문장으로 상세페이지 한 장을 다시 짰습니다. 바뀐 것은 정보의 순서와 크기, 그리고 첫 화면에서 던지는 한 문장입니다.</p>
+
+    <div class="pair">
+      <div class="mini">
+        <span class="mini-label">BEFORE · 기존 상세</span>
+        <div class="mb">
+          <div class="red">★ 오늘만 특가 ★ 무료배송 ★ 1+1 이벤트 ★</div>
+          <div class="ttl"><b>[MORI] 약산성 클렌징밤 90g / 모공 / 블랙헤드 / 저자극 / 순한 / 클렌징 / 촉촉</b><span>카테고리 &gt; 클렌징 &gt; 클렌징밤</span></div>
+          <div class="badges"><i class="y">BEST</i><i>당일발송</i><i>무료배송</i><i>적립 3%</i><i class="y">재구매 1위</i></div>
+          <div class="price"><s>68,000원</s><em>32,000원</em></div>
+          <div class="banner">지금 구매하시면 사은품 증정! (선착순 100명)</div>
+          <div class="banner b2">피부과 테스트 완료 · 저자극 인증 · 모공 청소 · 블랙헤드 제거</div>
+          <div class="body">
+            <b>★구매 전 필독★</b> 본 상품은 약산성 클렌징밤으로 메이크업과 노폐물을 부드럽게 녹여주는 제품입니다. 모공 속 노폐물을 제거하고 피부 자극을 최소화하여 매일 사용 가능합니다. 촉촉한 사용감으로 건조함 없이 세안이 가능하며, 은은한 향으로 사용감이 좋습니다.
+            <span class="cap">※ 상세 이미지는 실제와 다를 수 있습니다</span>
+            <b>!!지금 바로 구매하세요!!</b> 재구매율 1위! 판매량 폭발! 고객 만족도 최고! 사은품 소진 시 조기 마감됩니다.
+          </div>
+          <div class="rowbtn">구매하기</div>
+          <div class="tbl"><div><span>용량</span><span>90g / 180g</span></div><div><span>피부타입</span><span>모든 피부</span></div><div><span>사용기한</span><span>제조일로부터 30개월</span></div></div>
+          <div class="rowbtn">장바구니 담기</div>
+          <div class="body">교환 및 반품은 수령 후 7일 이내 가능합니다. 단순 변심의 경우 왕복 배송비가 부과됩니다. 자세한 내용은 하단 안내를 확인해 주세요.</div>
+          <div class="rowbtn">구매하기</div>
+        </div>
+      </div>
+
+      <div class="mini">
+        <span class="mini-label after">AFTER · 리디자인</span>
+        <div class="ma">
+          <div class="nav"><b>MORI</b><span>BALM CLEANSER &nbsp;·&nbsp; STORY &nbsp;·&nbsp; CART 0</span></div>
+          <div class="vis"><div class="jar"></div><span class="cap">MORI BALM CLEANSER 90g — 가상 제품 이미지</span></div>
+          <div class="hero">
+            <p class="k">Balm cleanser · pH 5.5</p>
+            <h4>메이크업은 지우고,<br>피부막은 남깁니다.</h4>
+            <p>기름을 기름으로 녹이는 밤 타입. 세안 후 당김이 남지 않도록 약산성으로 맞췄습니다.</p>
+            <div class="proof">
+              <div><b>pH 5.5</b><span>약산성</span></div>
+              <div><b>0.00</b><span>자극지수</span></div>
+              <div><b>90g</b><span>약 3개월</span></div>
+            </div>
+          </div>
+          <div class="sec">
+            <p class="h">왜 밤(Balm)인가</p>
+            <div class="ing">
+              <div><b>오일 성분</b><span>선크림·마스카라를 문지르지 않고 녹입니다</span><i>72%</i></div>
+              <div><b>유화제</b><span>물에 닿으면 우유처럼 풀려 잔여감을 남기지 않습니다</span><i>18%</i></div>
+              <div><b>보습막</b><span>세안 직후 수분 손실을 막습니다</span><i>10%</i></div>
+            </div>
+          </div>
+          <div class="sec" style="padding-top:0">
+            <div class="steps">
+              <div><em>STEP 01</em>마른 손에 덜어<br>30초 녹이기</div>
+              <div><em>STEP 02</em>미온수로<br>충분히 유화</div>
+              <div><em>STEP 03</em>물로 헹구고<br>토너로 마무리</div>
+            </div>
+          </div>
+          <div class="sec" style="padding-top:8px">
+            <div class="rev"><b>“세안 후 당김이 없어서 아침에도 씁니다.”</b>구매 인증 · 30대 · 2회 구매</div>
+            <div class="rev" style="margin-top:6px"><b>“마스카라가 한 번에 지워집니다.”</b>구매 인증 · 20대 · 1회 구매</div>
+          </div>
+          <div class="buy">
+            <div class="opt"><span class="on">90g 32,000원</span><span>180g 54,000원</span></div>
+            <div class="cta">장바구니 담기</div>
+            <div class="fine">평일 오후 2시 이전 주문 시 당일 출고 · 무료배송</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEMS ========== -->
+  <section class="sect">
+    <p class="kicker">01 — What was wrong</p>
+    <h2>문제는 디자인이 아니라<br>“읽는 순서”였습니다.</h2>
+    <p class="lede">기존 상세는 팔리지 않는 게 아니라, 팔릴 기회를 스스로 지우고 있었습니다. 배지와 할인 문구가 제품 설명을 덮고, 성분과 사용법은 12px 문단 속에 묻혀 있었습니다.</p>
+    <div class="grid3">
+      <div>
+        <p class="n">01</p>
+        <h3>첫 화면에 제품이 없다</h3>
+        <p>배너 3장과 배지 5개가 제품명을 가립니다. 고객은 3초 안에 “무엇을 파는지”를 찾지 못하고 스크롤을 내립니다.</p>
+      </div>
+      <div>
+        <p class="n">02</p>
+        <h3>성분·사용법이 문단 속에</h3>
+        <p>고객은 표로 비교하고, 3단계로 따라 합니다. 문단으로 쓰면 읽히지 않고, 읽히지 않으면 신뢰가 되지 않습니다.</p>
+      </div>
+      <div>
+        <p class="n">03</p>
+        <h3>구매 버튼이 9번 나온다</h3>
+        <p>같은 버튼을 반복하면 결정이 빨라지지 않습니다. 오히려 “지금 결정하지 않아도 된다”는 신호가 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BEFORE ========== -->
+  <section class="sect">
+    <p class="kicker">02 — Before</p>
+    <h2>기존 상세페이지 (크게 보기)</h2>
+    <p class="lede">실제 운영 중인 상세페이지에서 자주 보이는 구성을 그대로 옮겨 왔습니다. 가상 브랜드로 새로 만든 예시이며, 실제 고객사의 화면이 아닙니다.</p>
+    <div class="stage">
+      <div class="art">
+        <span class="art-tag">BEFORE</span>
+        <div class="mb" style="padding-top:8px">
+          <div class="red">★ 오늘만 특가 ★ 무료배송 ★ 1+1 이벤트 ★</div>
+          <div class="ttl"><b>[MORI] 약산성 클렌징밤 90g / 모공 / 블랙헤드 / 저자극 / 순한 / 클렌징 / 촉촉 / 데일리</b><span>카테고리 &gt; 클렌징 &gt; 클렌징밤</span></div>
+          <div class="badges"><i class="y">BEST</i><i>당일발송</i><i>무료배송</i><i>적립 3%</i><i class="y">재구매 1위</i><i>MD추천</i></div>
+          <div class="price"><s>68,000원</s><em>32,000원</em><span style="font-size:7px;color:#888">(68% 할인)</span></div>
+          <div class="banner">지금 구매하시면 사은품 증정! (선착순 100명 한정)</div>
+          <div class="banner b2">피부과 테스트 완료 · 저자극 인증 · 모공 청소 · 블랙헤드 제거 · 촉촉한 마무리</div>
+          <div class="banner b3">★★★★★ 구매후기 4.9 / 5.0 · 누적 판매 12만 개 ★★★★★</div>
+          <div class="body">
+            <b>★구매 전 필독★</b> 본 상품은 약산성 클렌징밤으로 메이크업과 노폐물을 부드럽게 녹여주는 제품입니다. 모공 속 노폐물을 제거하고 피부 자극을 최소화하여 매일 사용 가능합니다. 촉촉한 사용감으로 건조함 없이 세안이 가능하며, 은은한 향으로 사용감이 좋습니다. 민감성 피부도 사용 가능하며, 임상 테스트를 완료하였습니다.
+            <span class="cap">※ 상세 이미지는 모니터 환경에 따라 실제와 다를 수 있습니다.</span>
+            <b>!!지금 바로 구매하세요!!</b> 재구매율 1위! 판매량 폭발! 고객 만족도 최고! 사은품 소진 시 조기 마감됩니다. 문의는 Q&amp;A 게시판을 이용해 주세요.
+          </div>
+          <div class="rowbtn">구매하기</div>
+          <div class="tbl">
+            <div><span>용량</span><span>90g / 180g</span></div>
+            <div><span>피부타입</span><span>모든 피부</span></div>
+            <div><span>사용기한</span><span>제조일로부터 30개월</span></div>
+            <div><span>제조국</span><span>대한민국</span></div>
+            <div><span>전성분</span><span>전성분은 이미지 참조</span></div>
+          </div>
+          <div class="rowbtn">장바구니 담기</div>
+          <div class="body">교환 및 반품은 수령 후 7일 이내 가능합니다. 단순 변심의 경우 왕복 배송비가 부과됩니다. 자세한 내용은 하단 안내를 확인해 주세요.</div>
+          <div class="rowbtn">구매하기</div>
+        </div>
+      </div>
+      <div class="notes">
+        <p class="kicker" style="margin-bottom:12px">Before — 3가지 손실</p>
+        <div class="nt"><span class="num">01</span><b>제품명이 키워드 목록이 됨</b>“모공 / 블랙헤드 / 저자극 / 순한 / 촉촉”이 한 줄에 붙어 있어, 무엇이 이 제품의 핵심인지 알 수 없습니다.</div>
+        <div class="nt"><span class="num">02</span><b>신뢰가 배지로 대체됨</b>“BEST·1위·인증”은 근거가 없으면 오히려 걸러 읽힙니다. 숫자와 조건으로 바꿔야 신뢰가 됩니다.</div>
+        <div class="nt"><span class="num">03</span><b>결정 직전에 선택지가 없음</b>용량·배송·반품 정보가 버튼 아래 흩어져 있어, 구매 직전에 다시 위로 올라가야 합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AFTER ========== -->
+  <section class="sect">
+    <p class="kicker">03 — After</p>
+    <h2>다시 짠 상세페이지 (전체)</h2>
+    <p class="lede">순서를 다섯 블록으로 고정했습니다. 약속 → 증명 → 이유 → 사용 → 결정. 모든 정보는 이 순서 안에서만 등장하고, 크기는 읽는 순서를 따릅니다.</p>
+
+    <div class="page-after" style="margin-top:26px">
+      <div class="pa-nav">
+        <b>MORI</b>
+        <div class="menu"><span>BALM CLEANSER</span><span>INGREDIENTS</span><span>REVIEW</span><span>STORY</span></div>
+        <span>CART 0</span>
+      </div>
+      <div class="pa-hero">
+        <div class="copy">
+          <p class="k">Balm cleanser · pH 5.5 · 90g</p>
+          <h3>메이크업은 지우고,<br>피부막은 남깁니다.</h3>
+          <p>기름을 기름으로 녹이는 밤 타입. 문지르지 않아도 선크림과 마스카라가 풀리고, 세안 후 당김이 남지 않도록 약산성으로 맞췄습니다.</p>
+          <div class="mini-proof"><span><b>pH 5.5</b> 약산성</span><span><b>0.00</b> 자극지수</span><span><b>90g</b> 약 3개월</span></div>
+        </div>
+        <div class="pa-vis"><div class="jar"></div><span class="stamp">가상 제품 이미지 · MORI BALM CLEANSER</span></div>
+      </div>
+      <div class="pa-proof">
+        <div><b>pH 5.5</b><span>피부 본연의 산도에 맞춘 약산성</span></div>
+        <div><b>0.00</b><span>1차 자극 테스트 결과 (가상 예시)</span></div>
+        <div><b>90g</b><span>1일 1회 사용 기준 약 3개월</span></div>
+      </div>
+      <div class="pa-block">
+        <h4><i>01</i>왜 밤(Balm)인가</h4>
+        <div class="duo">
+          <p>크림 타입은 물에 잘 풀리지 않아 눈가를 여러 번 문지르게 됩니다. 밤은 체온에 녹아 메이크업을 “녹이는” 방식이라 마찰이 적습니다.</p>
+          <p>대신 잔여감이 남기 쉬워, 물에 닿는 순간 우유처럼 풀리는 유화 설계가 필요합니다. 이 제품은 그 두 가지를 함께 맞췄습니다.</p>
+        </div>
+      </div>
+      <div class="pa-block">
+        <h4><i>02</i>담긴 것과 담지 않은 것</h4>
+        <div class="pa-table">
+          <div class="r hd"><span>구성</span><span>역할</span><span>비율</span></div>
+          <div class="r"><b>식물성 오일</b><span>선크림·마스카라를 문지르지 않고 녹입니다</span><i>72%</i></div>
+          <div class="r"><b>유화제</b><span>물에 닿으면 풀려 잔여감을 남기지 않습니다</span><i>18%</i></div>
+          <div class="r"><b>보습막 성분</b><span>세안 직후 수분 손실을 막아 당김을 줄입니다</span><i>10%</i></div>
+          <div class="r"><b>향료·색소</b><span>넣지 않았습니다. 향은 원료에서 나는 정도만 남겼습니다</span><i>0%</i></div>
+        </div>
+      </div>
+      <div class="pa-block">
+        <h4><i>03</i>쓰는 방법 3단계</h4>
+        <div class="pa-steps">
+          <div><em>STEP 01</em><b>마른 손에 덜기</b>스패출러로 1~2회 분량을 덜어 마른 얼굴에 30초 녹입니다.</div>
+          <div><em>STEP 02</em><b>미온수로 유화</b>손에 물을 묻혀 얼굴 전체를 원을 그리며 30초 유화합니다.</div>
+          <div><em>STEP 03</em><b>헹구고 마무리</b>미온수로 충분히 헹군 뒤, 토너로 남은 유분감을 정리합니다.</div>
+        </div>
+      </div>
+      <div class="pa-block">
+        <h4><i>04</i>먼저 써 본 사람들</h4>
+        <div class="pa-rev">
+          <div><p class="st">★★★★★</p><p>“세안 후 당김이 없어서 아침에도 씁니다. 밤 타입은 처음인데 생각보다 가볍습니다.”</p><span>구매 인증 · 30대 · 2회 구매</span></div>
+          <div><p class="st">★★★★★</p><p>“마스카라가 한 번에 지워집니다. 눈가를 덜 문질러도 돼서 좋습니다.”</p><span>구매 인증 · 20대 · 1회 구매</span></div>
+        </div>
+      </div>
+      <div class="pa-buy">
+        <div class="opt">
+          <b>용량 선택</b>
+          <span class="on">90g · 32,000원</span><span>180g · 54,000원</span>
+        </div>
+        <div>
+          <div class="cta">장바구니 담기</div>
+          <p class="fine">평일 오후 2시 이전 주문 시 당일 출고 · 무료배송 · 7일 이내 교환/반품</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes" style="padding-top:26px">
+      <p class="kicker" style="margin-bottom:12px">After — 바뀐 4가지</p>
+      <div class="nt"><span class="num">01</span><b>첫 화면에 한 문장</b>제품명 대신 “메이크업은 지우고, 피부막은 남깁니다”를 먼저 놓았습니다. 무엇을 사는지가 3초 안에 남습니다.</div>
+      <div class="nt"><span class="num">02</span><b>숫자 3개로 증명</b>pH·자극지수·용량을 표지 아래에 고정했습니다. 배지는 빼고, 조건이 붙은 숫자만 남겼습니다.</div>
+      <div class="nt"><span class="num">03</span><b>표와 3단계</b>성분은 표로, 사용법은 3단계로 바꿨습니다. 스크롤을 멈추지 않고도 읽을 수 있는 밀도입니다.</div>
+      <div class="nt"><span class="num">04</span><b>결정은 한 블록에서</b>후기 → 용량 선택 → CTA를 한 화면에 모았습니다. 위로 다시 올라갈 이유를 없앴습니다.</div>
+    </div>
+  </section>
+
+  <!-- ========== COMPARISON ========== -->
+  <section class="sect">
+    <p class="kicker">04 — Change log</p>
+    <h2>무엇이 어떻게 바뀌었나</h2>
+    <div class="cmp">
+      <div class="row head"><span>항목</span><span>기존</span><span>리디자인</span></div>
+      <div class="row"><span class="item">첫 화면</span><span class="b">배너 3장 · 배지 6개 · 키워드 나열</span><span class="a"><b>한 문장 약속 + 제품 이미지 + 숫자 3개</b></span></div>
+      <div class="row"><span class="item">정보 구조</span><span class="b">설명 → 배너 → 표 → 반복 버튼 (순서 없음)</span><span class="a"><b>약속 → 증명 → 이유 → 사용 → 결정 (5블록 고정)</b></span></div>
+      <div class="row"><span class="item">타이포</span><span class="b">본문 9~11px · 강조 색 4가지</span><span class="a"><b>본문 11.5px · 강조 색 1가지(테라코타)</b></span></div>
+      <div class="row"><span class="item">신뢰 요소</span><span class="b">“1위·BEST·인증” 문구</span><span class="a"><b>측정값 + 조건 + 구매 인증 후기</b></span></div>
+      <div class="row"><span class="item">CTA</span><span class="b">구매 버튼 9회 반복</span><span class="a"><b>1회 · 단, 결정에 필요한 선택지를 바로 위에</b></span></div>
+    </div>
+  </section>
+
+  <div class="end">
+    <div>
+      <b>Growlab Studio</b>
+      <p class="disclaim">가상 브랜드 MORI로 새로 만든 샘플입니다. 실존 브랜드·인물·수치와 무관하며, 실제 고객사 화면이 아닙니다.</p>
+    </div>
+    <p class="mono">SAMPLE 01 / 03</p>
+  </div>
+</div>
+</body>
+</html>

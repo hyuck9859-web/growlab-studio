@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>샘플 02 — 병의원 랜딩페이지 리디자인 (가상 의원 루멘피부과) | 그로우랩스튜디오</title>
+<meta name="description" content="예약 버튼이 열두 개였던 병의원 랜딩페이지를 하나로. 히어로·가격 투명성·예약 전환 섹션 리디자인 가상 사례.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#f2f0eb; --sheet:#fbfaf7; --ink:#141c19; --ink2:#3b4540; --muted:#7b807a;
+    --line:#dbd8cf; --line2:#e8e5dc;
+    --teal:#12463e; --teal-mid:#2c6b60; --sand:#efe9dd; --gold:#a8823c; --red:#c2412f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans KR","Inter",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  img{display:block;max-width:100%}
+  .sheet{width:1200px;margin:0 auto;background:var(--sheet);padding-bottom:48px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .mono{font-family:"Inter";font-variant-numeric:tabular-nums}
+  .serif{font-family:"Noto Serif KR","Noto Sans KR",serif}
+
+  /* ---------- cover ---------- */
+  .cover{padding:48px 56px 40px}
+  .cover-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:12px}
+  .cover-top .idx{font-family:"Inter";font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .cover-top .meta{font-size:11.5px;color:var(--muted)}
+  .cover h1{font-family:"Noto Serif KR";font-size:48px;line-height:1.24;letter-spacing:-.04em;font-weight:600;margin-top:32px;max-width:18em}
+  .cover .sub{margin-top:16px;font-size:14.5px;line-height:1.85;color:var(--ink2);max-width:44em}
+
+  .mock{border:1px solid var(--line);background:#fff;overflow:hidden;position:relative}
+  .mock-label{position:absolute;top:0;left:0;z-index:9;font-family:"Inter";font-size:9.5px;font-weight:700;letter-spacing:.16em;padding:5px 8px;color:#fff;background:#9c9a92}
+  .mock-label.after{background:var(--teal)}
+
+  /* ---------- BEFORE mock ---------- */
+  .bw{font-family:"Noto Sans KR";background:#fff}
+  .bw .util{background:#2a2a2a;color:#bbb;font-size:7px;display:flex;justify-content:space-between;padding:3px 12px}
+  .bw .nav{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:2px solid #1f57c4}
+  .bw .nav .logo{font-size:11px;font-weight:800;color:#1f57c4;letter-spacing:-.02em}
+  .bw .nav .logo small{display:block;font-size:5.5px;color:#888;font-weight:400;letter-spacing:0}
+  .bw .nav .menu{display:flex;gap:7px;font-size:6.5px;color:#333}
+  .bw .nav .tel{font-size:8px;font-weight:800;color:#e01f1f}
+  .bw .flash{background:#e01f1f;color:#fff;font-size:6.5px;text-align:center;padding:3px 0;letter-spacing:.02em}
+  .bw .slider{height:92px;background:linear-gradient(115deg,#dfe7f6,#f4e6e9 45%,#e6f1ea);position:relative;display:flex;align-items:center;justify-content:center}
+  .bw .slider span{font-size:8px;color:#6c6c6c}
+  .bw .slider i{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:9px;color:#8a8a8a}
+  .bw .slider i.l{left:8px}.bw .slider i.r{right:8px}
+  .bw .slider .dots{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:5px;color:#999;letter-spacing:3px}
+  .bw .pop{position:absolute;right:8px;top:104px;width:96px;background:#fff;border:1px solid #333;box-shadow:2px 2px 0 rgba(0,0,0,.18);z-index:5}
+  .bw .pop .h{background:#333;color:#fff;font-size:5.5px;padding:2px 4px;display:flex;justify-content:space-between}
+  .bw .pop .c{padding:6px 5px;font-size:5.5px;line-height:1.7;color:#444}
+  .bw .pop .c b{display:block;font-size:6.5px;color:#e01f1f;margin-bottom:2px}
+  .bw .strip{display:flex;gap:0;border-top:1px solid #eee;border-bottom:1px solid #eee;background:#fafafa}
+  .bw .strip div{flex:1;text-align:center;font-size:6px;padding:5px 0;color:#555;border-left:1px solid #eee}
+  .bw .strip div:first-child{border-left:0}
+  .bw .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 12px}
+  .bw .quick div{border:1px solid #e3e3e3;padding:4px;text-align:center;font-size:6px;color:#444}
+  .bw .quick div b{display:block;font-size:6.5px;color:#1f57c4}
+  .bw .ev{margin:0 12px 6px;background:linear-gradient(90deg,#ffecec,#fff6db);border:1px dashed #e0a3a3;font-size:6px;padding:5px 6px;color:#a33}
+  .bw .float{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:3px;z-index:6}
+  .bw .float div{font-size:5.5px;background:#fee500;color:#3c1e1e;padding:3px 5px;border-radius:2px;text-align:center}
+  .bw .float div.g{background:#03c75a;color:#fff}
+  .bw .float div.p{background:#7b57c8;color:#fff}
+
+  /* ---------- AFTER landing ---------- */
+  .land{background:#f8f7f2;font-family:"Noto Sans KR";color:#17211d}
+  .land-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid #dcd8cc;background:#f8f7f2}
+  .land-nav .logo{font-family:"Inter";font-size:12px;letter-spacing:.34em;font-weight:600}
+  .land-nav .logo small{display:block;font-family:"Noto Sans KR";font-size:8px;letter-spacing:.24em;color:#8b9089;margin-top:2px}
+  .land-nav .menu{display:flex;gap:22px;font-size:10px;color:#4d5750}
+  .land-nav .cta{border:1px solid #17211d;padding:7px 14px;font-size:9.5px;letter-spacing:.04em;font-weight:600}
+  .land-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border-bottom:1px solid #dcd8cc}
+  .land-hero .copy{padding:52px 40px 46px}
+  .land-hero .k{font-family:"Inter";font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#8b9089}
+  .land-hero h2{font-family:"Noto Serif KR";font-size:40px;line-height:1.34;letter-spacing:-.045em;font-weight:600;margin-top:16px}
+  .land-hero p{margin-top:16px;font-size:12.5px;line-height:1.95;color:#4d5750;max-width:24em}
+  .land-hero .acts{display:flex;align-items:center;gap:16px;margin-top:26px}
+  .land-hero .btn{background:#12463e;color:#f8f7f2;font-size:11px;font-weight:600;padding:12px 20px;letter-spacing:.03em}
+  .land-hero .ghost{font-size:10.5px;color:#4d5750;border-bottom:1px solid #b9b5a8;padding-bottom:2px}
+  .land-hero .fine{margin-top:12px;font-size:9px;color:#8b9089}
+  .land-hero .side{background:#eee9dd;position:relative;padding:40px 34px;display:flex;flex-direction:column;justify-content:space-between}
+  .land-hero .side .ph{position:absolute;inset:0;background:linear-gradient(150deg,#e4e8dd 0%,#d3dccf 50%,#c3cfbe 100%)}
+  .land-hero .side .ph::after{content:"";position:absolute;left:34px;right:34px;bottom:0;height:58%;background:linear-gradient(to top,rgba(18,70,62,.16),rgba(18,70,62,0));border-radius:200px 200px 0 0}
+  .land-hero .side .tagline{position:relative;z-index:2;font-family:"Inter";font-size:8.5px;letter-spacing:.2em;color:#3f4f45}
+  .land-hero .side .quote{position:relative;z-index:2;font-family:"Noto Serif KR";font-size:15px;line-height:1.8;color:#1f2c25}
+  .land-proof{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #dcd8cc}
+  .land-proof div{padding:18px 26px;border-left:1px solid #e3dfd2}
+  .land-proof div:first-child{border-left:0}
+  .land-proof b{display:block;font-family:"Inter";font-size:17px;font-weight:600;letter-spacing:-.02em;color:#12463e}
+  .land-proof span{display:block;font-size:9.5px;color:#8b9089;margin-top:3px}
+
+  .price-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:0;border-bottom:1px solid #dcd8cc}
+  .price-wrap .l{padding:36px 40px}
+  .price-wrap .l h3{font-family:"Noto Serif KR";font-size:22px;line-height:1.5;letter-spacing:-.03em;font-weight:600}
+  .price-wrap .l p{margin-top:12px;font-size:11.5px;line-height:1.9;color:#4d5750}
+  .price-wrap .r{padding:36px 40px;background:#f2efe5;border-left:1px solid #dcd8cc}
+  .ptable{font-size:10.5px;color:#3b4540}
+  .ptable .r2{display:grid;grid-template-columns:1.6fr .5fr 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #ddd8c8;align-items:baseline}
+  .ptable .r2.head{border-bottom:1px solid #17211d;font-family:"Inter";font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#8b9089;padding:0 0 7px}
+  .ptable .r2 b{font-weight:600}
+  .ptable .r2 em{font-style:normal;font-family:"Inter";font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .ptable .r2 span{font-size:9.5px;color:#7b807a;line-height:1.5}
+  .ptable .note{margin-top:10px;font-size:8.5px;color:#8b9089;line-height:1.7}
+
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #dcd8cc}
+  .steps3 div{padding:30px 32px;border-left:1px solid #e3dfd2}
+  .steps3 div:first-child{border-left:0}
+  .steps3 em{font-style:normal;font-family:"Inter";font-size:9px;letter-spacing:.18em;color:#a8823c}
+  .steps3 b{display:block;font-size:12.5px;margin-top:8px;letter-spacing:-.01em}
+  .steps3 p{font-size:10.5px;line-height:1.85;color:#5b655e;margin-top:6px}
+  .land-cta{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:28px 40px;background:#12463e;color:#f4f1e8}
+  .land-cta h4{font-family:"Noto Serif KR";font-size:19px;line-height:1.5;letter-spacing:-.03em;font-weight:600}
+  .land-cta p{font-size:10px;color:#b9c8c1;margin-top:5px}
+  .land-cta .btn2{background:#f4f1e8;color:#12463e;font-size:11px;font-weight:700;padding:12px 22px;letter-spacing:.03em}
+  .faq{display:grid;grid-template-columns:220px 1fr;gap:0;border-bottom:1px solid #dcd8cc}
+  .faq .h{padding:30px 32px 30px 40px;font-family:"Inter";font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8b9089;border-right:1px solid #e3dfd2}
+  .faq .list{padding:22px 40px 26px}
+  .faq .q{padding:9px 0;border-bottom:1px solid #e6e2d5;font-size:10.5px;color:#2a352e}
+  .faq .q:last-child{border-bottom:0}
+  .faq .q b{font-weight:600;margin-right:6px;color:#a8823c}
+  .land-foot{display:flex;justify-content:space-between;padding:18px 40px;font-size:8.5px;color:#8b9089;background:#f8f7f2}
+
+  /* ---------- section scaffolding ---------- */
+  .sect{padding:44px 56px 0;border-top:1px solid var(--line);margin-top:44px}
+  .kicker{font-family:"Inter";font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .sect h2{font-family:"Noto Serif KR";font-size:27px;letter-spacing:-.035em;line-height:1.42;font-weight:600;margin-top:10px}
+  .lede{margin-top:10px;font-size:13.5px;color:var(--ink2);max-width:52em;line-height:1.85}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+  .grid3 h3{font-size:13px;font-weight:700;padding-top:12px;border-top:1px solid var(--ink);letter-spacing:-.01em}
+  .grid3 p{margin-top:7px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
+  .grid3 .n{font-family:"Inter";font-size:9.5px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+
+  .stage{display:grid;grid-template-columns:700px 1fr;gap:36px;margin-top:28px;align-items:start}
+  .stage.reverse{grid-template-columns:1fr 700px}
+  .art{position:relative;border:1px solid var(--line);background:#fff}
+  .notes{padding-top:30px}
+  .notes .nt{padding:13px 0 13px 30px;border-top:1px solid var(--line2);position:relative;font-size:12.3px;line-height:1.8;color:var(--ink2)}
+  .notes .nt:first-child{border-top:0}
+  .notes .nt b{display:block;color:var(--ink);font-weight:700;margin-bottom:2px;font-size:12.6px}
+  .notes .nt .num{position:absolute;left:0;top:14px;font-family:"Inter";font-size:9.5px;font-weight:700;color:var(--gold)}
+  .cmp{margin-top:24px;border-top:1px solid var(--ink)}
+  .cmp .row{display:grid;grid-template-columns:140px 1fr 1fr;gap:22px;padding:14px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+  .cmp .row.head{border-bottom:1px solid var(--ink);padding:8px 0}
+  .cmp .row.head span{font-family:"Inter";font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .cmp .item{font-size:12.5px;font-weight:700}
+  .cmp .b{font-size:12px;color:var(--muted);line-height:1.75}
+  .cmp .a{font-size:12px;color:var(--ink2);line-height:1.75}
+  .cmp .a b{color:var(--teal);font-weight:700}
+  .end{margin-top:48px;padding:24px 56px 0;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted)}
+  .end b{font-family:"Inter";font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  .disclaim{font-size:10.5px;color:#9a968b;line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ========== COVER ========== -->
+  <section class="cover" id="cover">
+    <div class="cover-top">
+      <p class="idx">Sample 02 — Clinic Landing Page</p>
+      <p class="meta">가상 의원 루멘피부과 · 여드름·흉터 클리닉 · 데스크톱/모바일 · 작업 7일</p>
+    </div>
+    <h1>예약 버튼이 열두 개였던<br>페이지를, 하나로.</h1>
+    <p class="sub">환자가 페이지에서 하는 일은 하나입니다. “이 병원에 맡겨도 되는가”를 판단하고 예약하는 것. 그 판단에 필요 없는 것을 덜어내고, 필요한 것을 앞으로 옮겼습니다.</p>
+
+    <div class="mock" style="margin-top:26px">
+      <span class="mock-label after">AFTER · 히어로</span>
+      <div class="land">
+        <div class="land-nav">
+          <div class="logo">LUMEN<small>루멘피부과</small></div>
+          <div class="menu"><span>여드름</span><span>흉터</span><span>기미</span><span>가격</span><span>진료 안내</span></div>
+          <div class="cta">온라인 예약</div>
+        </div>
+        <div class="land-hero">
+          <div class="copy">
+            <p class="k">Acne &amp; Scar Clinic · Seoul</p>
+            <h2>치료 계획을 먼저<br>설명합니다.<br>시술은 그다음입니다.</h2>
+            <p>20분 진료에서 피부 상태와 생활 패턴을 확인하고, 시술 종류와 횟수, 예상 비용을 종이 한 장에 적어 드립니다. 그 자리에서 결정하지 않으셔도 됩니다.</p>
+            <div class="acts"><span class="btn">온라인 예약 · 30초</span><span class="ghost">비급여 가격표 보기</span></div>
+            <p class="fine">주중 10:00–20:00 · 토 10:00–15:00 · 1:1 진료 20분</p>
+          </div>
+          <div class="side">
+            <div class="ph"></div>
+            <p class="tagline">ONE PATIENT · ONE PLAN</p>
+            <p class="quote">“오늘 시술을 권하지 않고<br>다음 진료 계획을 적어 주는<br>병원을 만들었습니다.”</p>
+          </div>
+        </div>
+        <div class="land-proof">
+          <div><b>20분</b><span>1:1 진료 시간</span></div>
+          <div><b>4단계</b><span>치료 계획서 제공</span></div>
+          <div><b>공개</b><span>비급여 가격표</span></div>
+          <div><b>30일</b><span>재진 상담</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEMS ========== -->
+  <section class="sect">
+    <p class="kicker">01 — What was wrong</p>
+    <h2>환자는 “이벤트”를 보러 오지 않습니다.<br>“나를 어떻게 치료할지”를 보러 옵니다.</h2>
+    <p class="lede">기존 페이지는 할인 배너와 팝업이 첫 화면을 차지하고 있었습니다. 정작 환자가 알고 싶은 진료 방식·비용·예약 방법은 스크롤 아래, 여러 페이지에 흩어져 있었습니다.</p>
+    <div class="grid3">
+      <div>
+        <p class="n">01</p>
+        <h3>첫 화면이 광고다</h3>
+        <p>팝업 1개, 상단 배너 2개, 플로팅 버튼 4개. 환자는 페이지에 도착한 3초 동안 “무엇을 하는 병원인지”를 읽지 못합니다.</p>
+      </div>
+      <div>
+        <p class="n">02</p>
+        <h3>비용이 없다</h3>
+        <p>가격을 숨기면 환자는 “바가지 쓸까 봐” 전화를 망설입니다. 비급여 가격표를 공개하는 것이 상담 전화를 오히려 늘립니다.</p>
+      </div>
+      <div>
+        <p class="n">03</p>
+        <h3>예약이 전화뿐</h3>
+        <p>진료 시간에 전화가 몰리고, 부재중이면 다음 환자에게 넘어갑니다. 온라인 예약은 24시간 열려 있어야 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BEFORE ========== -->
+  <section class="sect">
+    <p class="kicker">02 — Before</p>
+    <h2>기존 랜딩 (첫 화면)</h2>
+    <p class="lede">흔한 병의원 홈페이지 구성을 그대로 재현했습니다. 가상 의원으로 새로 만든 예시이며 실제 의료기관 화면이 아닙니다.</p>
+    <div class="stage">
+      <div class="art">
+        <span class="mock-label">BEFORE</span>
+        <div class="bw" style="height:392px;position:relative">
+          <div class="util"><span>로그인 · 회원가입 · 예약조회</span><span>평일 09:00–18:00</span></div>
+          <div class="nav">
+            <div class="logo">루멘피부과<small>LUMEN DERMATOLOGY CLINIC</small></div>
+            <div class="menu"><span>병원소개</span><span>여드름</span><span>흉터</span><span>기미</span><span>리프팅</span><span>이벤트</span><span>상담</span></div>
+            <div class="tel">T. 02-000-0000</div>
+          </div>
+          <div class="flash">[12월 특가] 전 품목 30% 할인 · 오늘 예약 시 사은품 증정 · 선착순 마감</div>
+          <div class="slider"><i class="l">◀</i><span>이벤트 배너 이미지 01 / 05</span><i class="r">▶</i><div class="dots">● ○ ○ ○ ○</div></div>
+          <div class="strip"><div>비급여 안내</div><div>진료시간</div><div>오시는 길</div><div>상담게시판</div><div>공지사항</div></div>
+          <div class="quick">
+            <div><b>여드름</b>기본 진료</div><div><b>흉터</b>프락셀·서브시전</div><div><b>기미</b>레이저</div><div><b>리프팅</b>슈링크·울쎄라</div>
+          </div>
+          <div class="ev">★ 12월 한정 이벤트 ★ 여드름 관리 10회권 구매 시 3회 무료 / 흉터 패키지 20% 할인 / 예약 문의 02-000-0000</div>
+          <div class="pop">
+            <div class="h"><span>공지 팝업</span><span>×</span></div>
+            <div class="c"><b>12월 이벤트 안내</b>전 품목 30% 할인! 지금 예약하시면 사은품 증정! 기간 한정, 선착순 마감됩니다.</div>
+          </div>
+          <div class="float"><div>카톡 상담</div><div class="g">네이버 예약</div><div class="p">전화 상담</div></div>
+        </div>
+      </div>
+      <div class="notes">
+        <p class="kicker" style="margin-bottom:10px">Before — 읽히지 않는 3가지</p>
+        <div class="nt"><span class="num">01</span><b>시각적 소음</b>강조 색 4가지, 배너 3종, 팝업 1개가 동시에 말을 겁니다. 어느 것도 기억에 남지 않습니다.</div>
+        <div class="nt"><span class="num">02</span><b>연락이 전화뿐</b>진료 중에는 받을 수 없고, 부재중이면 환자는 다른 병원을 검색합니다.</div>
+        <div class="nt"><span class="num">03</span><b>가격·계획 정보 없음</b>“상담 문의”로 끝나면, 환자는 카페 후기부터 찾습니다. 통제할 수 없는 정보에 결정을 맡기게 됩니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AFTER ========== -->
+  <section class="sect">
+    <p class="kicker">03 — After</p>
+    <h2>다시 짠 랜딩 (전체)</h2>
+    <p class="lede">히어로 → 신뢰 4개 → 비급여 가격표 → 예약 3단계 → FAQ → 예약 순서로 고정했습니다. 모든 섹션은 “예약하기 전에 알아야 할 것” 하나씩만 담당합니다.</p>
+
+    <div class="art" style="margin-top:26px">
+      <span class="mock-label after">AFTER · 전체</span>
+      <div class="land">
+        <div class="land-nav">
+          <div class="logo">LUMEN<small>루멘피부과</small></div>
+          <div class="menu"><span>여드름</span><span>흉터</span><span>기미</span><span>가격</span><span>진료 안내</span></div>
+          <div class="cta">온라인 예약</div>
+        </div>
+        <div class="land-hero">
+          <div class="copy">
+            <p class="k">Acne &amp; Scar Clinic · Seoul</p>
+            <h2>치료 계획을 먼저<br>설명합니다.<br>시술은 그다음입니다.</h2>
+            <p>20분 진료에서 피부 상태와 생활 패턴을 확인하고, 시술 종류와 횟수, 예상 비용을 종이 한 장에 적어 드립니다. 그 자리에서 결정하지 않으셔도 됩니다.</p>
+            <div class="acts"><span class="btn">온라인 예약 · 30초</span><span class="ghost">비급여 가격표 보기</span></div>
+            <p class="fine">주중 10:00–20:00 · 토 10:00–15:00 · 1:1 진료 20분</p>
+          </div>
+          <div class="side">
+            <div class="ph"></div>
+            <p class="tagline">ONE PATIENT · ONE PLAN</p>
+            <p class="quote">“오늘 시술을 권하지 않고<br>다음 진료 계획을 적어 주는<br>병원을 만들었습니다.”</p>
+          </div>
+        </div>
+        <div class="land-proof">
+          <div><b>20분</b><span>1:1 진료 시간</span></div>
+          <div><b>4단계</b><span>치료 계획서 제공</span></div>
+          <div><b>공개</b><span>비급여 가격표</span></div>
+          <div><b>30일</b><span>재진 상담</span></div>
+        </div>
+
+        <div class="price-wrap">
+          <div class="l">
+            <p class="k" style="font-family:Inter;font-size:9px;letter-spacing:.22em;color:#8b9089">TRANSPARENT PRICE</p>
+            <h3 style="margin-top:12px">상담 전에<br>가격을 확인하세요.</h3>
+            <p>비급여 항목은 1회 기준으로 공개합니다. 상담에서 횟수와 조합이 정해지면 총액을 다시 적어 드리며, 추가 비용은 사전에 서면으로 동의를 받습니다.</p>
+            <p style="margin-top:10px;font-size:9.5px;color:#8b9089">2026년 12월 기준 · 변경 시 홈페이지에 사전 고지</p>
+          </div>
+          <div class="r">
+            <div class="ptable">
+              <div class="r2 head"><span>항목</span><span>횟수</span><span>금액</span></div>
+              <div class="r2"><b>여드름 압출·진정 관리</b><em>1회</em><em>60,000원</em></div>
+              <div class="r2"><b>PDT 광선 치료</b><em>1회</em><em>120,000원</em></div>
+              <div class="r2"><b>프락셀 레이저 (얼굴 전체)</b><em>1회</em><em>250,000원</em></div>
+              <div class="r2"><b>흉터 서브시전</b><em>1회</em><em>150,000원</em></div>
+              <div class="r2"><b>초진 진료</b><em>1회</em><em>15,000원</em></div>
+              <p class="note">표시 금액은 부가세 포함이며, 마취 크림·재생 관리 등 부가 항목은 상담 시 별도 안내합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps3">
+          <div><em>STEP 01</em><b>온라인 예약</b><p>원하는 날짜와 시간을 고르면 30초 안에 접수됩니다. 확인 문자를 바로 보내 드립니다.</p></div>
+          <div><em>STEP 02</em><b>20분 진료</b><p>사진 촬영과 피부 상태 확인 후, 시술 조합과 횟수를 정리한 계획서를 드립니다.</p></div>
+          <div><em>STEP 03</em><b>일정 확정</b><p>계획서를 보고 결정하시면 됩니다. 30일 안 재진 상담은 추가 진료비가 없습니다.</p></div>
+        </div>
+
+        <div class="land-cta">
+          <div>
+            <h4>이번 주 예약 가능한 시간이 있습니다.</h4>
+            <p>온라인 예약은 24시간 접수 · 확인 문자 발송 · 당일 취소 가능</p>
+          </div>
+          <div class="btn2">온라인 예약하기</div>
+        </div>
+
+        <div class="faq">
+          <div class="h">FAQ</div>
+          <div class="list">
+            <div class="q"><b>Q.</b>당일 시술도 가능한가요?</div>
+            <div class="q"><b>Q.</b>여러 시술을 한 번에 받아도 되나요?</div>
+            <div class="q"><b>Q.</b>비급여 항목은 실손보험이 적용되나요?</div>
+            <div class="q"><b>Q.</b>예약 취소는 언제까지 가능한가요?</div>
+          </div>
+        </div>
+        <div class="land-foot"><span>루멘피부과 · 서울 (가상 예시) · 사업자등록번호 000-00-00000</span><span>비급여 가격표 · 진료 안내 · 개인정보처리방침</span></div>
+      </div>
+    </div>
+
+    <div class="notes" style="padding-top:24px">
+      <p class="kicker" style="margin-bottom:10px">After — 전환을 만든 4가지</p>
+      <div class="nt"><span class="num">01</span><b>히어로에서 약속 하나</b>“치료 계획을 먼저 설명합니다”만 남기고, 팝업·배너·플로팅을 모두 걷어냈습니다.</div>
+      <div class="nt"><span class="num">02</span><b>가격을 먼저 공개</b>비급여 5개 항목을 표로 노출. 상담 전화의 목적이 “얼마예요”에서 “언제 되나요”로 바뀝니다.</div>
+      <div class="nt"><span class="num">03</span><b>예약을 3단계로</b>환자가 다음에 무엇을 해야 하는지 한 줄로 보이게 했습니다. CTA는 네 번 나오지만, 매번 같은 행동입니다.</div>
+      <div class="nt"><span class="num">04</span><b>FAQ로 마찰 제거</b>당일 시술·실손·취소 규정을 페이지 안에서 끝냅니다. 전화 문의를 줄이는 것이 곧 예약 가능 시간을 늘리는 일입니다.</div>
+    </div>
+  </section>
+
+  <!-- ========== COMPARISON ========== -->
+  <section class="sect">
+    <p class="kicker">04 — Change log</p>
+    <h2>무엇이 어떻게 바뀌었나</h2>
+    <div class="cmp">
+      <div class="row head"><span>항목</span><span>기존</span><span>리디자인</span></div>
+      <div class="row"><span class="item">첫 화면</span><span class="b">팝업 + 이벤트 배너 + 플로팅 버튼 4개</span><span class="a"><b>약속 한 문장 + 예약 CTA 1개</b></span></div>
+      <div class="row"><span class="item">정보 구조</span><span class="b">메뉴 8개 · 이벤트 중심 · 하위 페이지로 분산</span><span class="a"><b>히어로 → 신뢰 → 가격 → 절차 → FAQ → 예약</b></span></div>
+      <div class="row"><span class="item">가격</span><span class="b">“상담 문의”로만 안내</span><span class="a"><b>비급여 5개 항목 표 + 기준일 명시</b></span></div>
+      <div class="row"><span class="item">예약 경로</span><span class="b">전화 1개 (진료 시간 한정)</span><span class="a"><b>온라인 예약 + 3단계 절차 안내</b></span></div>
+      <div class="row"><span class="item">톤</span><span class="b">강조 색 4가지 · 폰트 3종 · 경고형 빨강</span><span class="a"><b>딥그린 1색 · 명조 제목 · 본문 1종</b></span></div>
+    </div>
+  </section>
+
+  <div class="end">
+    <div>
+      <b>Growlab Studio</b>
+      <p class="disclaim">가상 의원 루멘피부과로 새로 만든 샘플입니다. 실존 의료기관·인물·수치와 무관하며, 의료광고 심의 대상 표현을 피해 작성했습니다.</p>
+    </div>
+    <p class="mono">SAMPLE 02 / 03</p>
+  </div>
+</div>
+</body>
+</html>
