@@ -265,10 +265,11 @@
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     html,body{margin:0;padding:0;background:#fff;font-size:10pt}
     .nav,.buybar,.mobilebar,.scroll,.hero-cap{display:none!important}
-    main>section{break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid;padding:16mm 18mm}
+    main>section{break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid}
+    .sec{padding:14mm 18mm}
     main>section:first-child{break-before:auto;page-break-before:auto;padding:0}
     .wrap{max-width:none;padding:0;margin:0}
-    .hero{height:262mm;min-height:0;display:flex;align-items:flex-end;margin:0}
+    .hero{height:272mm;min-height:0;display:flex;align-items:flex-end;margin:0}
     .hero-copy{max-width:none;margin:0;padding:0 18mm 18mm}
     .hero-copy .inner{max-width:150mm}
     .hero h1{font-size:30pt;margin-top:5mm;line-height:1.34}
@@ -280,7 +281,9 @@
     .body-copy{font-size:9.5pt;line-height:1.85}
     .split,.buy-grid{display:block}
     .split .txt,.split .visual,.split .panel,.buy-grid .visual,.buy-grid .panel{grid-column:auto;grid-row:auto}
-    .split .fig,.split .fig.tall,.buy-grid .fig{aspect-ratio:auto;height:112mm;margin-top:8mm}
+    .buy-grid{display:grid;grid-template-columns:44% 1fr;gap:8mm;align-items:start}
+    .buy-grid .fig{margin-top:0}
+    .split .fig,.split .fig.tall,.buy-grid .fig{aspect-ratio:auto;height:110mm;margin-top:8mm}
     .fig img{transition:none}
     figcaption{font-size:7.5pt;margin-top:3mm}
     .band{padding:16mm 18mm;break-before:page;page-break-before:always}
