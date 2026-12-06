@@ -124,10 +124,11 @@
 
   @media print{
     html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    @page{size:A4 portrait;margin:0}
-    body{zoom:.9}
+    @page{size:A4 portrait;margin:8mm}
+    body{zoom:.86}
     .sheet{box-shadow:none}
     section{break-inside:avoid}
+    section + section{break-before:page;padding-top:0}
   }
 </style>
 </head>
