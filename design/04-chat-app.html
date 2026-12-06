@@ -121,6 +121,14 @@
   .logo-strip .mark .wm{font-size:19px;font-weight:600;letter-spacing:.02em}
   .logo-strip .mark .wm small{display:block;font-size:9px;letter-spacing:.22em;color:#9aa099;font-weight:400;margin-top:-2px}
   .note-line{margin-top:18px;font-size:11px;color:#8a8f89;border-top:1px solid var(--line2);padding-top:12px}
+
+  @media print{
+    html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{size:A4 portrait;margin:0}
+    body{zoom:.9}
+    .sheet{box-shadow:none}
+    section{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
