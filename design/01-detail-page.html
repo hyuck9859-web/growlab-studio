@@ -259,6 +259,8 @@
     .mobilebar a{background:var(--forest);color:#f7f5ee;font-size:12.5px;padding:12px 20px;letter-spacing:.03em}
   }
 
+  .print-fine{display:none}
+
   /* ---------- print (A4, proposal attachment) ---------- */
   @page{size:A4 portrait;margin:0}
   @media print{
@@ -284,6 +286,7 @@
     .buy-grid{display:grid;grid-template-columns:44% 1fr;gap:8mm;align-items:start}
     .buy-grid .fig{margin-top:0}
     .split .fig,.split .fig.tall,.buy-grid .fig{aspect-ratio:auto;height:110mm;margin-top:8mm}
+    .buy-grid .fig{height:96mm}
     .fig img{transition:none}
     figcaption{font-size:7.5pt;margin-top:3mm}
     .band{padding:16mm 18mm;break-before:page;page-break-before:always}
@@ -316,9 +319,10 @@
     .buy .cta{padding:4.5mm 0;margin-top:5mm;font-size:10pt}
     .buy .cta-sub{padding:3.6mm 0;margin-top:2mm;font-size:9pt}
     .buy .fine{font-size:8pt;margin-top:4mm}
-    .spec{margin-top:10mm;break-inside:avoid}
-    .spec .r{padding:2.6mm 0;grid-template-columns:26mm 1fr;font-size:8.8pt}
-    .pagefoot{padding:8mm 18mm;margin-top:8mm;break-inside:avoid}
+    .spec{margin-top:7mm;break-inside:avoid}
+    .spec .r{padding:2.2mm 0;grid-template-columns:26mm 1fr;font-size:8.8pt}
+    .pagefoot{display:none!important}
+    .print-fine{display:block;margin-top:6mm;font-size:7pt;line-height:1.7;color:#8b8578}
     .pagefoot .top{padding-bottom:6mm}
     .pagefoot .bottom{margin-top:5mm;font-size:7pt}
     .pagefoot .bottom p{font-size:7.5pt;line-height:1.7}
@@ -535,6 +539,7 @@
         <div class="r"><b>제조국</b><span>대한민국</span></div>
         <div class="r"><b>전성분</b><span>상세 이미지 참조 (가상 예시)</span></div>
       </div>
+      <p class="print-fine">본 페이지는 가상 브랜드 MORI로 제작한 디자인 샘플입니다. 실존 브랜드·인물·수치와 무관하며, 실제 판매되는 제품이 아닙니다. — Designed by Growlab Studio</p>
     </div>
   </section>
 </main>
