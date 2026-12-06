@@ -69,7 +69,7 @@
     background:linear-gradient(97deg,rgba(245,242,236,.97) 0%,rgba(245,242,236,.88) 26%,rgba(245,242,236,.46) 47%,rgba(245,242,236,0) 66%),
                linear-gradient(to top,rgba(245,242,236,.5) 0%,rgba(245,242,236,0) 26%);
   }
-  .hero-copy{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(52px,8vh,96px)}
+  .hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(52px,8vh,96px)}
   .hero-copy .inner{max-width:680px}
   .eyebrow{font-family:var(--latin);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage);font-weight:500}
   .hero h1{
@@ -82,8 +82,8 @@
   .hero .hero-meta{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
   .hero .hero-meta span{font-family:var(--latin);font-size:11px;letter-spacing:.14em;color:var(--ink-2);padding-left:13px;position:relative}
   .hero .hero-meta span::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--clay)}
-  .hero-cap{position:absolute;right:var(--pad);bottom:22px;z-index:2;font-family:var(--latin);font-size:9.5px;letter-spacing:.14em;color:#5f6656;opacity:.85}
-  .scroll{position:absolute;left:var(--pad);bottom:26px;z-index:2;font-family:var(--latin);font-size:9px;letter-spacing:.3em;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+  .hero-cap{position:absolute;right:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));bottom:22px;z-index:2;font-family:var(--latin);font-size:9.5px;letter-spacing:.14em;color:#5f6656;opacity:.85}
+  .scroll{position:absolute;left:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));bottom:26px;z-index:2;font-family:var(--latin);font-size:9px;letter-spacing:.3em;color:var(--ink-2);display:flex;align-items:center;gap:10px}
   .scroll::after{content:"";width:34px;height:1px;background:currentColor;opacity:.5;animation:sweep 2.6s ease-in-out infinite}
   @keyframes sweep{0%,100%{transform:translateX(0);opacity:.2}50%{transform:translateX(6px);opacity:.7}}
   @media (prefers-reduced-motion:reduce){.scroll::after{animation:none}}
