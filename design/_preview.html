@@ -1,8 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>preview</title>
-<style>body{margin:0;background:#ddd;display:flex;gap:24px;padding:24px;font:12px/1.4 sans-serif}iframe{border:0;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.2)}</style>
+<style>body{margin:0;background:#d8d5cd;font:11px/1.4 -apple-system,sans-serif;padding:20px}
+.row{display:flex;gap:22px;margin-bottom:34px;align-items:flex-start}
+.col p{margin:0 0 6px;font-size:10px;letter-spacing:.08em;color:#333}
+iframe{border:0;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.18)}</style>
 </head><body>
-<div><p>390</p><iframe src="01-detail-page.html" width="390" height="1600"></iframe></div>
-<div><p>390 case</p><iframe src="01-detail.html" width="390" height="1600"></iframe></div>
-<div><p>768</p><iframe src="01-detail-page.html" width="768" height="1400"></iframe></div>
+<div class="row">
+  <div class="col"><p>STORE 390 hero</p><iframe src="01-detail-page.html" width="390" height="844"></iframe></div>
+  <div class="col"><p>STORE 390 #why</p><iframe src="01-detail-page.html#why" width="390" height="844"></iframe></div>
+  <div class="col"><p>STORE 390 #proof</p><iframe src="01-detail-page.html#proof" width="390" height="844"></iframe></div>
+  <div class="col"><p>STORE 390 #buy</p><iframe src="01-detail-page.html#buy" width="390" height="844"></iframe></div>
+</div>
+<div class="row">
+  <div class="col"><p>CASE 390 hero</p><iframe src="01-detail.html" width="390" height="844"></iframe></div>
+  <div class="col"><p>CASE 390 #before-after</p><iframe src="01-detail.html#before-after" width="390" height="844"></iframe></div>
+  <div class="col"><p>CASE 390 #detail-page</p><iframe src="01-detail.html#detail-page" width="390" height="844"></iframe></div>
+  <div class="col"><p>STORE 768</p><iframe src="01-detail-page.html" width="768" height="844"></iframe></div>
+</div>
 </body></html>

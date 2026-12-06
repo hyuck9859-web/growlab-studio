@@ -50,7 +50,12 @@
   .topbar .l b{font-weight:500;color:var(--ink)}
   .topbar .l span.dot{width:3px;height:3px;border-radius:50%;background:var(--clay);display:inline-block}
   .topbar .r{font-family:var(--latin);font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
-  @media (max-width:680px){.topbar .r{display:none}}
+  .topbar .mshort{display:none}
+  @media (max-width:760px){
+    .topbar .r,.topbar .l span.dot,.topbar .l span.long{display:none}
+    .topbar .l{gap:0;font-size:9px;letter-spacing:.2em}
+    .topbar .mshort{display:inline;margin-left:10px;color:var(--muted);letter-spacing:.18em}
+  }
 
   /* ---------- hero ---------- */
   .hero{position:relative;min-height:min(96svh,940px);display:flex;align-items:flex-end;overflow:hidden;background:#cfd3c4}
@@ -249,7 +254,7 @@
 <body>
 
 <div class="topbar">
-  <a class="l" href="../index.html"><b>GROWLAB STUDIO</b><span class="dot"></span><span>SAMPLE 01 — E-COMMERCE DETAIL PAGE</span></a>
+  <a class="l" href="../index.html"><b>GROWLAB STUDIO</b><span class="dot"></span><span class="long">SAMPLE 01 — E-COMMERCE DETAIL PAGE</span><span class="mshort">SAMPLE 01</span></a>
   <span class="r">가상 브랜드 MORI · 2026</span>
 </div>
 
