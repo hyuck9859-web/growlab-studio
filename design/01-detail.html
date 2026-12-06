@@ -189,9 +189,13 @@
   .end b{font-family:"Inter";font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
   .disclaim{font-size:10.5px;color:#9a968b;line-height:1.7;margin-top:6px}
 
-  /* CJK fallback has a single weight on some renderers — carry emphasis with a thin stroke */
-  h1,h2,h3,h4,.item,.cmp .item,.grid3 h3,.land-hero h2,.s1 h2,.s2-title,.s3-title,.price-wrap .l h3,.land-cta h4,.pa-hero h3,.pa-block h4,.track-head h3,.sample-head h3{-webkit-text-stroke:.55px currentColor;paint-order:stroke fill}
-  b,strong,.nt b,.notes .nt b,.step h4,.job h4,.tier .name,.fig-v,.amount,.econ b,.pa-proof b,.land-proof b,.s2-stats b,.s3-cols b,.s3-cols em,.btn,.btn2,.cta,.land-hero .btn,.land-nav .cta,.pa-buy .cta,.mini-label,.art-tag,.mock-label,.tag,.kicker,.grid3 .n,.cmp .row.head span,.pa-table .r b,.pa-steps b,.pa-rev .st,.specs li,.fig-d,.s-top,.s-foot,.land-hero .fine,.land-hero .k,.s2-insight b,.why b,.econ span,.econ b small,.cmp .a b,.pa-steps em,.land-hero .tagline,.thumb .cap,.deck-cap b,.slides .cap{-webkit-text-stroke:.3px currentColor;paint-order:stroke fill}
+  /* single-weight CJK fallback: emulate semibold with a graded hairline stroke */
+  h1{-webkit-text-stroke:1.9px currentColor;paint-order:stroke fill}
+  h2,.s2-title,.s3-title,.pa-hero h3,.land-hero h2,.s1 h2,.price-wrap .l h3,.land-cta h4,.cover h1{webkit-text-stroke:1.15px currentColor;stroke:none}
+  h2,.s2-title,.s3-title,.pa-hero h3,.land-hero h2,.s1 h2,.price-wrap .l h3,.land-cta h4,.cover h1{-webkit-text-stroke:1.15px currentColor;paint-order:stroke fill}
+  h3,h4,.pa-block h4,.grid3 h3,.track-head h3,.sample-head h3,.land-cta h4{-webkit-text-stroke:.75px currentColor;paint-order:stroke fill}
+  b,strong,.nt b,.notes .nt b,.step h4,.job h4,.tier .name,.fig-v,.amount,.econ b,.pa-proof b,.land-proof b,.s2-stats b,.s3-cols b,.btn,.btn2,.cta,.land-hero .btn,.land-nav .cta,.pa-buy .cta,.mini-label,.art-tag,.mock-label,.tag,.grid3 .n,.cmp .item,.cmp .row.head span,.pa-table .r b,.pa-steps b,.land-hero .quote,.s1 h2 em{-webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+  .kicker,.s-top,.s-foot,.mono,.fig-d,.specs li,.why b,.econ span,.thumb .cap,.deck-cap b{-webkit-text-stroke:.28px currentColor;paint-order:stroke fill}
 </style>
 </head>
 <body>
