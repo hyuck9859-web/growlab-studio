@@ -69,7 +69,7 @@
   .badge{min-width:16px;height:16px;border-radius:8px;background:var(--teal);color:#fff;font-size:9.5px;display:grid;place-items:center;padding:0 4px}
 
   /* chatroom */
-  .msgs{padding:14px 14px 0;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;flex:1}
+  .msgs{padding:14px 14px 0;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;flex:1;overflow:hidden}
   .m{max-width:78%;font-size:11.5px;line-height:1.6;padding:9px 11px;border-radius:14px}
   .m.ai{background:#f1efe7;color:var(--ink);border-top-left-radius:4px}
   .m.me{align-self:flex-end;background:var(--teal);color:#f4f2ea;border-bottom-right-radius:4px}
@@ -215,7 +215,6 @@
               <div class="typing"><i></i><i></i><i></i></div>
               <div class="retry">연결이 끊겨 답변이 멈췄습니다.<button>다시 시도</button></div>
             </div>
-            <div class="m me">아까 그 답변 이어서</div>
           </div>
           <div class="quick"><span>재료 바꾸기</span><span>더 짧게</span><span>장보기 목록</span></div>
           <div class="composer"><div class="in">메시지를 입력하세요</div><div class="send"></div></div>
