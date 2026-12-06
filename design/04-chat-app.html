@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>샘플 04 — AI 채팅 서비스 앱 UI/UX (가상 서비스 NORI) | 그로우랩스튜디오</title>
+<meta name="description" content="AI 채팅 서비스의 채팅 목록·채팅방·상태별 화면과 디자인 시스템을 정리한 가상 사례. 상태 정의를 먼저 문서화하고 화면을 그리는 방식.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f2f0eb; --sheet:#fbfaf7; --ink:#141c19; --ink2:#3b4540; --muted:#7b807a;
+    --line:#dbd8cf; --line2:#e8e5dc;
+    --teal:#12463e; --teal-mid:#2c6b60; --sand:#efe9dd; --gold:#a8823c; --red:#c2412f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Inter","Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",-apple-system,sans-serif;
+    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  img{display:block;max-width:100%}
+  .sheet{width:1200px;margin:0 auto;background:var(--sheet);padding-bottom:48px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .mono{font-variant-numeric:tabular-nums}
+
+  /* cover */
+  .cover{padding:48px 56px 8px}
+  .cover-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:12px}
+  .cover-top .idx{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .cover-top .meta{font-size:11.5px;color:var(--muted)}
+  .cover h1{font-size:44px;line-height:1.26;letter-spacing:-.035em;font-weight:600;margin-top:28px;max-width:20em}
+  .cover .sub{margin-top:14px;font-size:14.5px;line-height:1.85;color:var(--ink2);max-width:46em}
+  .cover .sub b{font-weight:600;color:var(--teal)}
+  .kpis{display:flex;gap:40px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line2)}
+  .kpis div .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kpis div .v{font-size:20px;font-weight:600;margin-top:4px;letter-spacing:-.02em}
+
+  /* section */
+  section{padding:34px 56px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:22px}
+  .sec-head .n{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--teal)}
+  .sec-head h2{font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .sec-head .note{margin-left:auto;font-size:11.5px;color:var(--muted)}
+
+  /* phones */
+  .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .phone{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .phone .bar{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:9px;color:#8a8f89;border-bottom:1px solid #f0eee6}
+  .phone .cap{position:absolute;top:34px;right:12px;font-size:9px;letter-spacing:.1em;color:#b6b2a6}
+  .phone .body{padding:0 0 10px}
+  .ph-title{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+  .ph-title h3{font-size:15px;font-weight:600;letter-spacing:-.02em}
+  .ph-title .ico{display:flex;gap:8px}
+  .ph-title .ico span{width:16px;height:16px;border:1px solid #c9c6ba;border-radius:50%}
+
+  /* conversation list */
+  .conv{display:flex;gap:11px;padding:11px 16px;border-bottom:1px solid #f4f2ec}
+  .conv .av{width:36px;height:36px;border-radius:11px;background:var(--sand);flex:none;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--teal)}
+  .conv .av.b{background:#e3ebe6}
+  .conv .av.c{background:#ece6dd}
+  .conv .tx{min-width:0;flex:1}
+  .conv .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .conv .nm{font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+  .conv .tm{font-size:9.5px;color:#a9a69c;flex:none}
+  .conv .ms{font-size:11px;color:#7f857f;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv .ms.unread{color:var(--ink2)}
+  .badge{min-width:16px;height:16px;border-radius:8px;background:var(--teal);color:#fff;font-size:9.5px;display:grid;place-items:center;padding:0 4px}
+
+  /* chatroom */
+  .msgs{padding:8px 14px 0;display:flex;flex-direction:column;gap:9px}
+  .m{max-width:78%;font-size:11.5px;line-height:1.6;padding:9px 11px;border-radius:14px}
+  .m.ai{background:#f1efe7;color:var(--ink);border-top-left-radius:4px}
+  .m.me{align-self:flex-end;background:var(--teal);color:#f4f2ea;border-bottom-right-radius:4px}
+  .m .who{display:block;font-size:9px;letter-spacing:.06em;color:#8f948e;margin-bottom:3px}
+  .m.me .who{color:#a9c3ba}
+  .typing{display:inline-flex;gap:3px;align-items:center;margin-top:2px}
+  .typing i{width:4px;height:4px;border-radius:50%;background:#9aa099;display:block}
+  .stream .cur{display:inline-block;width:1.5px;height:11px;background:var(--teal);vertical-align:-1px;margin-left:1px}
+  .retry{margin-top:7px;display:flex;align-items:center;gap:7px;font-size:10px;color:var(--red)}
+  .retry button{font:inherit;font-size:10px;border:1px solid #e2c3bd;background:#fff;color:var(--red);border-radius:6px;padding:3px 8px}
+  .composer{margin:12px 12px 0;border:1px solid #dcd9ce;border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+  .composer .in{flex:1;font-size:11px;color:#a9a69c}
+  .composer .send{width:22px;height:22px;border-radius:50%;background:var(--teal);flex:none}
+  .quick{display:flex;gap:6px;padding:8px 14px 0;flex-wrap:wrap}
+  .quick span{font-size:9.5px;border:1px solid #ded9cb;border-radius:12px;padding:3px 8px;color:#6f756e}
+
+  /* states table */
+  .table{width:100%;border-collapse:collapse;font-size:12px}
+  .table th,.table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .table th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+  .table td:first-child{width:132px;font-weight:600;color:var(--teal);white-space:nowrap}
+  .table td:nth-child(2){width:250px;color:var(--ink2)}
+  .table td:last-child{color:var(--ink2)}
+
+  /* design system */
+  .ds{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:26px;margin-top:4px}
+  .ds h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:600}
+  .sw{display:flex;gap:8px;margin-bottom:8px}
+  .sw div{flex:1}
+  .sw i{display:block;height:38px;border-radius:7px;border:1px solid rgba(0,0,0,.06)}
+  .sw span{display:block;font-size:9.5px;color:#8a8f89;margin-top:4px}
+  .type-row{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px dotted var(--line);padding:5px 0}
+  .type-row b{font-weight:600;letter-spacing:-.02em}
+  .type-row span{font-size:9.5px;color:#9aa099}
+  .comp{display:flex;flex-wrap:wrap;gap:7px}
+  .comp span{font-size:10px;border:1px solid #dcd9ce;border-radius:7px;padding:5px 9px;color:var(--ink2);background:#fff}
+  .comp span.dark{background:var(--teal);color:#f2f0e8;border-color:var(--teal)}
+  .comp span.ghost{border-style:dashed;color:#8a8f89}
+  .icon-grid{display:flex;gap:10px;align-items:center;margin-top:6px}
+  .icon-grid .app{width:52px;height:52px;border-radius:14px;background:linear-gradient(150deg,var(--teal),#0c2f2a);display:grid;place-items:center;color:#f0ece0;font-size:17px;font-weight:700;letter-spacing:-.04em}
+  .icon-grid .app.round{border-radius:50%}
+  .icon-grid small{font-size:9.5px;color:#9aa099;display:block;margin-top:4px;text-align:center}
+
+  /* logo */
+  .logo-strip{display:flex;align-items:center;gap:34px;padding:22px 0 0}
+  .logo-strip .mark{display:flex;align-items:center;gap:11px}
+  .logo-strip .mark .dot{width:38px;height:38px;border-radius:11px;background:var(--teal);position:relative}
+  .logo-strip .mark .dot::after{content:"";position:absolute;inset:11px 10px 10px 12px;border:2px solid #f0ece0;border-radius:3px 8px 8px 8px}
+  .logo-strip .mark .wm{font-size:19px;font-weight:600;letter-spacing:.02em}
+  .logo-strip .mark .wm small{display:block;font-size:9px;letter-spacing:.22em;color:#9aa099;font-weight:400;margin-top:-2px}
+  .note-line{margin-top:18px;font-size:11px;color:#8a8f89;border-top:1px solid var(--line2);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="cover">
+    <div class="cover-top">
+      <div class="idx">Sample 04 · Mobile App UI/UX</div>
+      <div class="meta">가상 서비스 NORI · AI 채팅 · 2026</div>
+    </div>
+    <h1>답이 오기 전의 3초를 설계하면,<br>채팅 앱의 완성도가 달라집니다.</h1>
+    <p class="sub">AI 채팅 서비스는 화면 수가 적고 상태 수가 많습니다. 그래서 <b>화면을 그리기 전에 상태를 먼저 표로 정의</b>했습니다.
+      입력·전송 대기·응답 생성·오류·재시도·빈 화면 여섯 가지를 정하고, 그 위에 채팅 목록·채팅방·디자인 시스템을 올렸습니다.
+      AI 툴로 만든 초안을 다듬는 프로젝트에서 먼저 하는 일이 이 표입니다.</p>
+    <div class="kpis">
+      <div><div class="k">상태 정의</div><div class="v mono">6</div></div>
+      <div><div class="k">핵심 화면</div><div class="v mono">2</div></div>
+      <div><div class="k">컴포넌트</div><div class="v mono">14</div></div>
+      <div><div class="k">브랜드 요소</div><div class="v mono">로고 · 앱 아이콘 · 가이드</div></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="n">01</span><h2>화면</h2><span class="note">390 × 844 · iOS/Android 공통 규격</span></div>
+    <div class="phones">
+
+      <!-- 채팅 목록 -->
+      <div class="phone">
+        <div class="bar"><span>9:41</span><span>NORI</span><span>◍ ▮</span></div>
+        <div class="cap">CHAT LIST</div>
+        <div class="body">
+          <div class="ph-title"><h3>대화</h3><div class="ico"><span></span><span></span></div></div>
+          <div class="conv">
+            <div class="av">요</div>
+            <div class="tx">
+              <div class="row"><span class="nm">요리 도우미</span><span class="tm">방금</span></div>
+              <div class="row"><span class="ms unread">냉장고 재료로 15분 안에 되는 건…</span><span class="badge">2</span></div>
+            </div>
+          </div>
+          <div class="conv">
+            <div class="av b">번</div>
+            <div class="tx">
+              <div class="row"><span class="nm">번역 파트너</span><span class="tm">10:02</span></div>
+              <div class="row"><span class="ms">영문 메일 초안을 다듬었어요.</span></div>
+            </div>
+          </div>
+          <div class="conv">
+            <div class="av c">일</div>
+            <div class="tx">
+              <div class="row"><span class="nm">일정 정리</span><span class="tm">어제</span></div>
+              <div class="row"><span class="ms">내일 오전 일정 3개를 정리했어요</span></div>
+            </div>
+          </div>
+          <div class="conv">
+            <div class="av">요</div>
+            <div class="tx">
+              <div class="row"><span class="nm">요리 도우미</span><span class="tm">어제</span></div>
+              <div class="row"><span class="ms">재료를 바꿔 다시 알려 드릴게요</span></div>
+            </div>
+          </div>
+          <div class="conv">
+            <div class="av b">번</div>
+            <div class="tx">
+              <div class="row"><span class="nm">번역 파트너</span><span class="tm">12.02</span></div>
+              <div class="row"><span class="ms">이 문장은 존댓말이 더 자연스…</span></div>
+            </div>
+          </div>
+          <div class="note-line" style="margin:12px 16px 0">비어 있는 날은 "새 대화" 카드 한 장만 남깁니다 — 빈 화면 규칙</div>
+        </div>
+      </div>
+
+      <!-- 채팅방 : 스트리밍 + 오류 -->
+      <div class="phone">
+        <div class="bar"><span>9:41</span><span>채팅방</span><span>◍ ▮</span></div>
+        <div class="cap">CHAT ROOM · STREAM / ERROR</div>
+        <div class="body">
+          <div class="ph-title"><h3 style="font-size:13px">요리 도우미</h3><div class="ico"><span></span><span></span></div></div>
+          <div class="msgs">
+            <div class="m me">냉장고에 두부, 계란, 김치가 있어요</div>
+            <div class="m ai"><span class="who">NORI</span>세 재료로 바로 되는 건 두부김치와 계란찜이에요. 15분 기준으로 두 가지를 정리해 드릴게요.</div>
+            <div class="m ai stream"><span class="who">NORI</span>먼저 두부김치는 두부를 1cm로 썰어<br>기름 두른 팬에…<span class="cur"></span></div>
+            <div class="m ai" style="border:1px solid #e2c3bd;background:#fdf6f4">
+              <span class="who" style="color:#b87a6f">응답이 중단됐어요</span>
+              <div class="typing"><i></i><i></i><i></i></div>
+              <div class="retry">연결이 끊겨 답변이 멈췄습니다.<button>다시 시도</button></div>
+            </div>
+            <div class="m me">아까 그 답변 이어서</div>
+          </div>
+          <div class="quick"><span>재료 바꾸기</span><span>더 짧게</span><span>장보기 목록</span></div>
+          <div class="composer"><div class="in">메시지를 입력하세요</div><div class="send"></div></div>
+        </div>
+      </div>
+
+      <!-- 디자인 시스템 -->
+      <div class="phone">
+        <div class="bar"><span>9:41</span><span>Design System</span><span>◍ ▮</span></div>
+        <div class="cap">TOKENS / COMPONENTS</div>
+        <div class="body" style="padding:4px 16px 0">
+          <h4 style="font-size:10px;letter-spacing:.12em;color:#9aa099;margin:8px 0 6px">COLOR</h4>
+          <div class="sw">
+            <div><i style="background:#12463e"></i><span>Deep 900</span></div>
+            <div><i style="background:#2c6b60"></i><span>Green 600</span></div>
+            <div><i style="background:#efe9dd"></i><span>Sand 100</span></div>
+            <div><i style="background:#c2412f"></i><span>Error</span></div>
+          </div>
+          <h4 style="font-size:10px;letter-spacing:.12em;color:#9aa099;margin:12px 0 4px">TYPE</h4>
+          <div class="type-row"><b style="font-size:15px">대화 제목</b><span>17 / 600</span></div>
+          <div class="type-row"><b style="font-size:12.5px">메시지 본문</b><span>15 / 400</span></div>
+          <div class="type-row"><b style="font-size:10.5px">메타 · 시간</b><span>12 / 400</span></div>
+          <h4 style="font-size:10px;letter-spacing:.12em;color:#9aa099;margin:12px 0 4px">COMPONENTS</h4>
+          <div class="comp">
+            <span>메시지 버블</span><span class="dark">전송</span><span>빈 화면 카드</span><span class="ghost">재시도</span><span>상태 배지</span><span>입력 필드</span><span>퀵 액션</span>
+          </div>
+          <h4 style="font-size:10px;letter-spacing:.12em;color:#9aa099;margin:14px 0 4px">APP ICON · iOS / Android</h4>
+          <div class="icon-grid">
+            <div><div class="app">N</div><small>iOS</small></div>
+            <div><div class="app round">N</div><small>Android</small></div>
+            <div><div class="app" style="background:#efe9dd;color:#12463e">N</div><small>Light</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="n">02</span><h2>상태 정의 — 화면보다 먼저 쓰는 표</h2><span class="note">AI 초안 검토 시 이 표를 기준으로 누락을 찾습니다</span></div>
+    <table class="table">
+      <tr><th>상태</th><th>사용자가 보는 것</th><th>설계 판단</th></tr>
+      <tr><td>입력</td><td>입력창 활성, 전송 버튼 활성</td><td>전송 전 이탈을 줄이려 초안·추천 질문을 입력창 위에 둡니다.</td></tr>
+      <tr><td>전송 대기</td><td>내 메시지는 즉시 올라가고 점 3개</td><td>서버 응답을 기다리지 않고 내 메시지를 먼저 확정합니다(체감 지연 제거).</td></tr>
+      <tr><td>응답 생성</td><td>문장이 흐르듯 채워지고 커서가 깜빡임</td><td>스트리밍 단위로 레이아웃이 흔들리지 않도록 줄 높이를 미리 잡습니다.</td></tr>
+      <tr><td>오류</td><td>회색 대신 붉은 테두리 한 줄 + 원인 문장</td><td>대화 전체를 오류로 덮지 않고, 실패한 응답만 표시해 맥락을 보존합니다.</td></tr>
+      <tr><td>재시도</td><td>실패 버블 안의 '다시 시도'</td><td>같은 질문을 다시 타이핑하지 않게 합니다. 재시도는 그 자리에서 한 번에.</td></tr>
+      <tr><td>빈 화면</td><td>대화 0건 · 검색 결과 0건</td><td>빈 화면에 '새 대화' 카드 하나만 남겨 다음 행동을 하나로 좁힙니다.</td></tr>
+    </table>
+    <div class="logo-strip">
+      <div class="mark"><div class="dot"></div><div class="wm">NORI<small>AI CHAT</small></div></div>
+      <div style="font-size:11.5px;color:#8a8f89;max-width:34em">로고는 채팅 말풍선의 모서리를 줄인 형태로, 앱 아이콘·스플래시·웹 파비콘에 같은 규칙(여백 1/4, 최소 24px)을 적용했습니다.
+        브랜드 리프레시와 디자인 시스템을 한 사람이 맡으면 서비스 로고와 UI가 같은 색·형태 규칙을 쓰게 됩니다.</div>
+    </div>
+    <div class="note-line">가상 서비스 NORI로 제작한 예시입니다. 실존 브랜드·인물·수치와 무관합니다. · 그로우랩스튜디오</div>
+  </section>
+
+</div>
+</body>
+</html>
