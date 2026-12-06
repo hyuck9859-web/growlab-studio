@@ -123,12 +123,11 @@
   .note-line{margin-top:18px;font-size:11px;color:#8a8f89;border-top:1px solid var(--line2);padding-top:12px}
 
   @media print{
-    html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    @page{size:A4 portrait;margin:8mm}
-    body{zoom:.86}
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    @page{size:A4 portrait;margin:6mm}
+    body{zoom:.78}
     .sheet{box-shadow:none}
-    section{break-inside:avoid}
-    section + section{break-before:page;padding-top:0}
+    section + section{padding-top:26px}
   }
 </style>
 </head>
