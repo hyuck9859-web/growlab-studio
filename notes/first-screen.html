@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세페이지 첫 화면에서 이탈을 막는 세 가지 기준 | 그로우랩스튜디오 노트</title>
+<meta name="description" content="상세페이지 첫 화면에서 손님이 나가는 이유는 디자인 취향이 아니라 순서입니다. 첫 3초에 읽혀야 하는 한 문장, 한 화면의 정보량, 근거의 위치 — 세 가지 기준과 비포·애프터 예시로 정리했습니다.">
+<link rel="canonical" href="https://hyuck9859-web.github.io/growlab-studio/notes/first-screen.html">
+<meta name="author" content="그로우랩스튜디오">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="그로우랩스튜디오">
+<meta property="og:title" content="상세페이지 첫 화면에서 이탈을 막는 세 가지 기준">
+<meta property="og:description" content="첫 3초의 한 문장, 한 화면의 정보량, 근거의 위치. 화면에서 확인되는 것만 고치는 방법.">
+<meta property="og:image" content="https://hyuck9859-web.github.io/growlab-studio/assets/notes/mori-after.jpg">
+<meta property="og:url" content="https://hyuck9859-web.github.io/growlab-studio/notes/first-screen.html">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#f5f3ee; --panel:#fbfaf6; --ink:#131313; --ink2:#33312d;
+    --muted:#6e6b63; --line:#d7d2c7; --line-soft:#e5e1d7; --forest:#1e2c24; --clay:#a8542f;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+  header.top{border-bottom:1px solid var(--line-soft);background:var(--panel)}
+  header.top .bar{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto;padding:16px 24px}
+  header.top a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+  header.top img{width:22px;height:22px;border-radius:5px}
+  header.top nav a{font-size:13.5px;color:var(--muted);text-decoration:none;margin-left:18px}
+  header.top nav a:hover{color:var(--ink)}
+  .head{padding:64px 0 34px;border-bottom:1px solid var(--line-soft)}
+  .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:600;margin:0 0 14px}
+  h1{font-family:"Noto Serif KR",serif;font-weight:600;font-size:34px;line-height:1.42;letter-spacing:-.02em;margin:0 0 18px}
+  .dek{font-size:17px;color:var(--ink2);margin:0}
+  .meta{margin-top:22px;font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+  article{padding:44px 0 20px}
+  h2{font-family:"Noto Serif KR",serif;font-weight:600;font-size:23px;line-height:1.5;letter-spacing:-.015em;margin:52px 0 14px}
+  h2 .num{color:var(--clay);font-family:"Inter",sans-serif;font-size:15px;font-weight:600;margin-right:10px;vertical-align:2px}
+  p{margin:0 0 18px;color:var(--ink2)}
+  strong{color:var(--ink);font-weight:600}
+  figure{margin:30px 0 34px}
+  figure img{width:100%;display:block;border:1px solid var(--line-soft);border-radius:6px;background:#fff}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  ul.check{list-style:none;padding:0;margin:22px 0 30px;border-top:1px solid var(--line-soft)}
+  ul.check li{padding:13px 0 13px 26px;border-bottom:1px solid var(--line-soft);position:relative;font-size:15.5px;color:var(--ink2)}
+  ul.check li::before{content:"";position:absolute;left:4px;top:23px;width:7px;height:7px;border-radius:50%;background:var(--forest)}
+  blockquote{margin:30px 0;padding:20px 24px;background:var(--panel);border-left:3px solid var(--forest);font-size:15.5px;color:var(--ink2)}
+  blockquote p:last-child{margin:0}
+  .cta{margin:44px 0 10px;padding:26px 26px 22px;background:var(--forest);color:#f2efe6;border-radius:8px}
+  .cta h3{font-family:"Noto Serif KR",serif;font-size:19px;margin:0 0 10px;font-weight:600;color:#fff}
+  .cta p{color:#cfd6cd;font-size:14.5px;margin:0 0 16px}
+  .cta a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:1px}
+  .cta ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px}
+  footer.site{border-top:1px solid var(--line-soft);margin-top:70px;padding:26px 0 60px;font-size:13px;color:var(--muted)}
+  footer.site a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="../index.html"><img src="../assets/logo.png" alt=""> Growlab Studio</a>
+    <nav>
+      <a href="../index.html#samples">샘플</a>
+      <a href="../index.html#services">상품</a>
+      <a href="../index.html#free-trial">무료 시안 1컷</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="head">
+    <p class="kicker">Note 01 · 상세페이지</p>
+    <h1>상세페이지 첫 화면에서<br>이탈을 막는 세 가지 기준</h1>
+    <p class="dek">첫 화면에서 나가는 이유는 대개 디자인 취향이 아니라 순서입니다. 무엇을 먼저 읽히고, 어디에 근거를 두고, 어디서 결정하게 할지 — 화면에서 확인되는 것만 고치는 방법을 정리했습니다.</p>
+    <div class="meta"><span>그로우랩스튜디오</span><span>2026. 12. 10</span><span>읽는 시간 약 6분</span></div>
+  </div>
+
+  <article>
+    <p>광고를 눌러 들어온 손님이 상세페이지에서 머무는 시간은 길지 않습니다. 스크롤을 두세 번 내리는 동안 "내가 찾던 것인지"가 판단되지 않으면, 그 아래에 무엇이 있든 보이지 않습니다. 그래서 상세페이지를 고칠 때 가장 먼저 보는 것은 사진도, 폰트도 아니라 <strong>첫 화면의 순서</strong>입니다.</p>
+
+    <h2><span class="num">01</span>첫 3초에 읽혀야 하는 한 문장</h2>
+    <p>첫 화면의 가장 큰 글자는 상품명이 아니라 <strong>"누구를 위한 무엇인지"</strong>를 말하는 한 문장이어야 합니다. 브랜드 인사말, 회사 연혁, 이벤트 안내가 그 자리를 차지하면 손님은 자기 이야기인지 판단하기 전에 화면을 떠납니다.</p>
+    <p>같은 상품이라도 첫 문장이 바뀌면 첫인상이 바뀝니다. 아래는 가상 브랜드 MORI의 클렌징 제품 상세페이지를 두 방향으로 만든 예시입니다. 왼쪽은 상단 프로모션 띠와 옵션 태그가 첫 문장을 밀어낸 화면, 오른쪽은 효익을 한 문장으로 올리고 숫자를 그 아래에 둔 화면입니다.</p>
+
+    <figure class="two">
+      <div>
+        <img src="../assets/notes/mori-before.jpg" alt="리디자인 전 상세페이지 첫 화면 — 프로모션 띠와 옵션 태그가 먼저 보인다">
+        <figcaption>전 — 상단 띠와 태그가 먼저 읽히고, 상품과 효익은 아래로 밀립니다.</figcaption>
+      </div>
+      <div>
+        <img src="../assets/notes/mori-after.jpg" alt="리디자인 후 상세페이지 첫 화면 — 한 문장 효익과 숫자 세 개">
+        <figcaption>후 — 한 문장 효익, 그 아래 숫자 세 개(72% · 0% · 90g).</figcaption>
+      </div>
+    </figure>
+
+    <blockquote>
+      <p>첫 화면에서 확인할 것 하나 — 스크롤을 하지 않은 상태에서 "무엇을 파는 곳인지"를 옆 사람에게 한 문장으로 설명할 수 있는가. 설명할 수 없다면 그 화면은 아직 순서가 정해지지 않은 화면입니다.</p>
+    </blockquote>
+
+    <h2><span class="num">02</span>한 화면에 다섯 개를 넘기지 않기</h2>
+    <p>첫 화면에서 눈에 들어오는 요소를 세어 보면 대개 열 개가 넘습니다. 쿠폰 띠, 공지, 옵션 태그, 별점, 재고 안내, 배송 문구가 한꺼번에 붙어 있으면 무엇이 중요한지 읽는 사람이 대신 결정해야 합니다. 그 결정을 대신 해 주는 것이 디자인입니다.</p>
+    <p>제가 쓰는 기준은 단순합니다. 첫 화면에는 <strong>사진 1장, 한 문장 소구, 근거 1개, 가격 또는 구매 버튼</strong> — 이 네 가지 안에서 끝냅니다. 나머지는 스크롤 뒤로 보냅니다. 정보를 줄이는 것이 아니라 <em>순서를 정하는 것</em>에 가깝습니다.</p>
+
+    <h2><span class="num">03</span>근거는 결정하는 순간 옆에</h2>
+    <p>성분, 인증, 후기, 교환 기준은 상세페이지에서 가장 설득력 있는 재료입니다. 문제는 이 재료가 늘 페이지 맨 아래에 몰려 있다는 점입니다. 손님이 구매 버튼을 누르려는 순간, 그 근거가 화면 밖으로 밀려나 있으면 다시 올라가 확인하지 않습니다.</p>
+    <p>그래서 근거를 옮깁니다. 후기는 요약 한 줄로 줄여 버튼 옆에 붙이고, 성분·용량·인증은 가격과 같은 높이에 둡니다. <strong>결론(구매 버튼)과 근거(숫자·후기)가 한 화면 안에 함께 보이게</strong> 만드는 것이 핵심입니다.</p>
+    <p>마지막으로 모바일 390px 폭에서 한 번 더 확인합니다. PC에서 맞춘 여백과 글자 크기는 모바일에서 두 배가 되어, 첫 화면에 사진이 사라지고 글자만 남는 경우가 흔합니다. 모바일에서 사진·문장·버튼이 각각 살아 있는지 보는 것이 마지막 점검입니다.</p>
+
+    <h2><span class="num">·</span>지금 페이지에 그대로 대 보는 점검표</h2>
+    <ul class="check">
+      <li>스크롤 전 첫 화면에 "누구를 위한 무엇인지" 한 문장이 있는가</li>
+      <li>첫 화면의 요소가 다섯 개 이하인가</li>
+      <li>가격 옆에 판단 근거(숫자·인증·후기 요약)가 있는가</li>
+      <li>구매 버튼과 마지막 근거가 한 화면 안에 있는가</li>
+      <li>390px 폭에서 사진·문장·버튼이 각각 살아 있는가</li>
+    </ul>
+    <p>다섯 개 중 셋이 비어 있다면, 디자인을 새로 하기 전에 순서부터 다시 잡는 편이 빠릅니다. 반대로 이 다섯 개가 채워져 있는데도 판매가 안 된다면, 그때는 상품·가격·유입의 문제일 가능성이 큽니다.</p>
+
+    <div class="cta">
+      <h3>이 기준으로 직접 진단해 드립니다</h3>
+      <p>지금 쓰는 상세페이지나 랜딩 주소 하나면 시작할 수 있습니다. 고칠 곳과 이유를 적은 리포트와, 고친 첫 화면 1컷을 함께 드립니다.</p>
+      <ul>
+        <li><a href="https://kmong.com/gig/906577" target="_blank" rel="noopener">첫 화면 진단과 개선 시안 (49,000원~) ↗</a></li>
+        <li><a href="https://kmong.com/gig/900500" target="_blank" rel="noopener">상세페이지 리디자인 (150,000원~) ↗</a></li>
+        <li><a href="https://litt.ly/growlabstudio" target="_blank" rel="noopener">상품 모음 · 그로우랩스튜디오 ↗</a></li>
+        <li><a href="../index.html#free-trial">무료 시안 1컷 신청 →</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="site">
+    <p>이 글의 예시 화면(MORI)은 설명을 위해 새로 만든 가상 사례이며, 등장하는 상호·수치는 모두 가상입니다. 매출·전환율을 수치로 약속하지 않습니다.</p>
+    <p><a href="../index.html">← 그로우랩스튜디오로 돌아가기</a> · <a href="https://maily.so/growlabstudio" target="_blank" rel="noopener">무료 뉴스레터</a></p>
+  </footer>
+</div>
+</body>
+</html>
