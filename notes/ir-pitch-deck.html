@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>투자자가 첫 세 장에서 찾는 것 — 피칭덱 15장을 다시 짜는 순서 | 그로우랩스튜디오 노트</title>
+<meta name="description" content="피칭덱은 예쁜 슬라이드가 아니라 설득의 순서입니다. 표지·문제·솔루션 세 장을 같은 논리로 다시 짜는 방법과, 나머지 장의 순서, 발표 노트 쓰는 법을 가상 스타트업 LOOP 15장 중 3장 예시로 정리했습니다.">
+<link rel="canonical" href="https://hyuck9859-web.github.io/growlab-studio/notes/ir-pitch-deck.html">
+<meta name="author" content="그로우랩스튜디오">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="그로우랩스튜디오">
+<meta property="og:title" content="투자자가 첫 세 장에서 찾는 것 — 피칭덱 15장을 다시 짜는 순서">
+<meta property="og:description" content="표지는 사업의 변화를 한 문장으로, 문제는 숫자와 원인으로, 솔루션은 고객·가격·역할이 다른 층으로. 15장을 다시 짜는 순서.">
+<meta property="og:image" content="https://hyuck9859-web.github.io/growlab-studio/assets/notes/loop-deck-cover.jpg">
+<meta property="og:url" content="https://hyuck9859-web.github.io/growlab-studio/notes/ir-pitch-deck.html">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#f5f3ee; --panel:#fbfaf6; --ink:#131313; --ink2:#33312d;
+    --muted:#6e6b63; --line:#d7d2c7; --line-soft:#e5e1d7; --forest:#1e2c24; --clay:#a8542f;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  header.top{border-bottom:1px solid var(--line-soft);background:var(--panel)}
+  header.top .bar{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto;padding:16px 24px}
+  header.top a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+  header.top img{width:22px;height:22px;border-radius:5px}
+  header.top nav a{font-size:13.5px;color:var(--muted);text-decoration:none;margin-left:18px}
+  header.top nav a:hover{color:var(--ink)}
+  .head{padding:64px 0 34px;border-bottom:1px solid var(--line-soft)}
+  .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:600;margin:0 0 14px}
+  h1{font-family:"Noto Serif KR",serif;font-weight:600;font-size:34px;line-height:1.42;letter-spacing:-.02em;margin:0 0 18px}
+  .dek{font-size:17px;color:var(--ink2);margin:0}
+  .meta{margin-top:22px;font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+  article{padding:44px 0 20px}
+  h2{font-family:"Noto Serif KR",serif;font-weight:600;font-size:23px;line-height:1.5;letter-spacing:-.015em;margin:52px 0 14px}
+  h2 .num{color:var(--clay);font-family:"Inter",sans-serif;font-size:15px;font-weight:600;margin-right:10px;vertical-align:2px}
+  h3{font-size:16.5px;font-weight:600;margin:30px 0 8px;letter-spacing:-.01em}
+  p{margin:0 0 18px;color:var(--ink2)}
+  strong{color:var(--ink);font-weight:600}
+  em{font-style:normal;background:linear-gradient(transparent 62%,#e6dfc9 62%)}
+  figure{margin:30px 0 34px}
+  figure img{width:100%;display:block;border:1px solid var(--line-soft);border-radius:6px;background:#fff}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}
+  ul.check{list-style:none;padding:0;margin:22px 0 30px;border-top:1px solid var(--line-soft)}
+  ul.check li{padding:13px 0 13px 26px;border-bottom:1px solid var(--line-soft);position:relative;font-size:15.5px;color:var(--ink2)}
+  ul.check li::before{content:"";position:absolute;left:4px;top:23px;width:7px;height:7px;border-radius:50%;background:var(--forest)}
+  ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:20px 0 28px}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px;font-size:15.5px;color:var(--ink2)}
+  ol.steps li::before{content:"0" counter(s);position:absolute;left:0;top:1px;font-family:"Inter";font-size:13px;font-weight:600;color:var(--clay);letter-spacing:.06em}
+  ol.steps b{display:block;color:var(--ink);font-weight:600;font-size:15.5px}
+  blockquote{margin:30px 0;padding:20px 24px;background:var(--panel);border-left:3px solid var(--forest);font-size:15.5px;color:var(--ink2)}
+  blockquote p:last-child{margin:0}
+  table.compare{width:100%;border-collapse:collapse;margin:26px 0 32px;font-size:14.5px}
+  table.compare th,table.compare td{border-bottom:1px solid var(--line-soft);padding:11px 10px;text-align:left;vertical-align:top;color:var(--ink2)}
+  table.compare thead th{font-size:12.5px;letter-spacing:.04em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+  table.compare td:first-child{color:var(--ink);font-weight:500;white-space:nowrap}
+  .cta{margin:44px 0 10px;padding:26px 26px 22px;background:var(--forest);color:#f2efe6;border-radius:8px}
+  .cta h3{font-family:"Noto Serif KR",serif;font-size:19px;margin:0 0 10px;font-weight:600;color:#fff}
+  .cta p{color:#cfd6cd;font-size:14.5px;margin:0 0 16px}
+  .cta a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:1px}
+  .cta ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px}
+  footer.site{border-top:1px solid var(--line-soft);margin-top:70px;padding:26px 0 60px;font-size:13px;color:var(--muted)}
+  footer.site a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="../index.html"><img src="../assets/logo.png" alt=""> Growlab Studio</a>
+    <nav>
+      <a href="../index.html#samples">샘플</a>
+      <a href="../index.html#services">상품</a>
+      <a href="../index.html#free-trial">무료 시안 1컷</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="head">
+    <p class="kicker">Note 02 · IR 덱</p>
+    <h1>투자자가 첫 세 장에서<br>찾는 것</h1>
+    <p class="dek">피칭덱을 다시 짤 때 시간을 쓰는 곳은 대개 색과 폰트입니다. 그런데 투자자가 실제로 판단하는 것은 첫 세 장의 순서입니다. 표지·문제·솔루션을 같은 논리로 다시 짜는 방법을 정리했습니다.</p>
+    <div class="meta"><span>그로우랩스튜디오</span><span>2026. 12. 11</span><span>읽는 시간 약 7분</span></div>
+  </div>
+
+  <article>
+    <p>IR 덱 15장을 처음부터 다시 만들면 보통 <strong>디자인</strong>에서 막힙니다. 어떤 템플릿을 쓸지, 색을 몇 개로 줄일지, 폰트를 무엇으로 할지. 그런데 투자자는 그 15장을 한 번에 보지 않습니다. 앞의 <strong>세 장</strong>에서 이 사업이 무엇인지, 왜 지금 필요한지, 돈이 어떻게 되는지를 확인하고, 그 세 장이 이해되면 나머지를 읽습니다.</p>
+    <p>그래서 제가 덱을 다시 짤 때는 목차를 먼저 고정합니다. 창업자가 쓰고 싶은 순서(연혁 · 기술 · 비전)가 아니라, <em>읽는 사람이 확인하려는 순서</em>(문제 · 해결 · 돈)입니다. 아래 세 장은 가상 스타트업 LOOP의 리필 스테이션 사업을 예시로 새로 만든 것입니다.</p>
+
+    <h2><span class="num">01</span>표지 — 회사 소개가 아니라 사업의 변화</h2>
+    <p>표지에 회사명, 슬로건, 연혁, 수상 이력, 파트너 로고를 한꺼번에 놓으면 투자자는 아무것도 기억하지 못합니다. 표지의 역할은 딱 하나입니다. <strong>"이 회사가 무엇을 바꾸는가"를 한 문장으로 끝내는 것.</strong></p>
+
+    <figure>
+      <img src="../assets/notes/loop-deck-cover.jpg" alt="가상 스타트업 LOOP 피칭덱 표지 — 사업의 변화를 한 문장으로 올린 표지">
+      <figcaption>표지 — “다 쓰면 버리는 병을, 다시 채우는 병으로.” 회사 소개 문장을 지우고 사업의 변화를 제목으로 올렸습니다.</figcaption>
+    </figure>
+
+    <p>LOOP의 첫 표지 초안에도 사업 소개 문장이 세 줄 있었습니다. 그것을 지우고 <strong>버리는 병 → 다시 채우는 병</strong>이라는 대비만 남겼습니다. 투자자는 이 한 줄로 카테고리를 잡고, 두 번째 장에서 그 주장의 근거를 기다립니다. 표지에서 신뢰를 만들려고 하면 신뢰도, 기억도 남지 않습니다.</p>
+
+    <h2><span class="num">02</span>문제 — "심각합니다"를 숫자와 원인으로 쪼개기</h2>
+    <p>문제 장에서 가장 흔한 문장은 "환경 문제가 심각합니다"입니다. 이 문장은 참이지만 아무것도 알려주지 않습니다. 투자자가 이 장에서 확인하려는 것은 두 가지입니다. <strong>문제의 크기가 돈으로 얼마인가</strong>, 그리고 <strong>지금 왜 해결되지 않고 있는가</strong>.</p>
+
+    <figure>
+      <img src="../assets/notes/loop-deck-problem.jpg" alt="가상 스타트업 LOOP 피칭덱 문제 장 — 세 개의 숫자와 막대 두 묶음">
+      <figcaption>문제 — 세 숫자로 시장을 만들고, 막대 두 묶음으로 원인을 분해했습니다. 마지막 한 줄이 다음 장의 전제가 됩니다.</figcaption>
+    </figure>
+
+    <p>왼쪽은 숫자 세 개입니다. 가구당 연간 버려지는 용기 수, 재활용되지 않고 소각·매립되는 비율, 리필·보충제 시장 규모. 오른쪽은 원인 두 묶음입니다. 용기 1개가 버려지기까지 실제로 쓰이는 시간(사용 48일 vs 운반·진열·제조 22일)과, 재사용되지 않는 이유(번거로움 64%, 채울 곳이 없음 52%).</p>
+    <p>이렇게 쪼개면 마지막에 쓸 문장이 저절로 정해집니다. <strong>"핵심은 친환경 의식이 아니라 동선이다"</strong> — 그리고 다음 장은 이 문장에 대한 답이 됩니다. 문제 장을 읽고 다음 장이 예측되지 않는다면, 그 문제 장은 아직 분해되지 않은 것입니다.</p>
+
+    <blockquote>
+      <p>확인되지 않은 숫자는 넣지 않습니다. 실제 작업에서 확인이 안 되는 값은 비워 두고 <strong>[확인 필요]</strong>로 표시한 뒤, 확인되면 채웁니다. 출처와 기준연도가 없는 숫자 하나가 덱 전체의 신뢰를 깎습니다.</p>
+    </blockquote>
+
+    <h2><span class="num">03</span>솔루션 — 고객·가격·역할이 다른 층으로 나누기</h2>
+    <p>사업 구조를 한 문단으로 설명하면 아무것도 남지 않습니다. "매장에 리필기를 설치하고, 용기를 구독으로 대여하고, B2B로도 납품합니다"는 문장은 세 가지 사업을 한 문장에 밀어 넣은 것입니다. 층으로 나누면 각 층의 고객과 가격이 보이고, 어디서 돈이 남는지도 보입니다.</p>
+
+    <figure>
+      <img src="../assets/notes/loop-deck-solution.jpg" alt="가상 스타트업 LOOP 피칭덱 솔루션 장 — 3층 구조와 단위 경제성 네 숫자">
+      <figcaption>솔루션 — 3층 구조로 “누가 돈을 내는가”를 나누고, 단위 경제성을 네 숫자로 고정했습니다.</figcaption>
+    </figure>
+
+    <p>아래쪽 숫자 네 개가 이 장의 핵심입니다. 1회 리필 객단가 12,000원, 원가 4,200원, 기여이익 5,900원(49%), 월 평균 재방문 2.4회. 3년 매출 추정표 대신 <strong>단위 경제성</strong>을 둡니다. 추정 매출은 가정을 바꾸면 무너지지만, 한 건에 얼마가 남는지는 규모를 키워도 그대로 검증할 수 있기 때문입니다.</p>
+
+    <h3>나머지 열두 장의 순서</h3>
+    <ol class="steps">
+      <li><b>시장</b>산식으로 규모를 만듭니다. 위에서 아래로(TAM → SAM → SOM) 또는 아래에서 위로(객수 × 객단가 × 빈도). 어느 쪽이든 계산 과정을 각주로 남깁니다.</li>
+      <li><b>경쟁</b>기능 비교표보다 "왜 이 팀이 이기는가"를 먼저 씁니다. 경쟁사가 못 하는 한 가지를 문장으로 고정합니다.</li>
+      <li><b>트랙션</b>매출 · 재방문 · 해지율 · 단위경제성 중 실제로 측정된 것만. 그래프는 왼쪽 아래에서 오른쪽 위로 그리지 말고, 축과 기간을 정직하게 표기합니다.</li>
+      <li><b>팀</b>이 사업을 할 자격이 있는 이유만 남깁니다. 이력 나열이 아니라 "이 문제를 왜 우리가 먼저 풀었는가".</li>
+      <li><b>자금 계획</b>얼마를, 어디에, 어떤 순서로 쓸지. 18개월 뒤 어떤 숫자가 되어 있으면 다음 라운드가 가능한지까지 씁니다.</li>
+    </ol>
+    <p>발표할 때는 슬라이드를 읽지 않습니다. <strong>슬라이드는 근거, 말은 결론</strong>입니다. 예를 들어 솔루션 장에서 읽어야 하는 문장은 숫자 네 개가 아니라 "리필 1회에 5,900원이 남고, 같은 고객이 한 달에 2.4번 옵니다" 한 줄입니다. 나머지 숫자는 질문이 나왔을 때 씁니다. 이 구분이 발표 노트의 역할입니다.</p>
+
+    <h2><span class="num">·</span>일반적인 덱과 무엇이 다른가</h2>
+    <table class="compare">
+      <thead>
+        <tr><th>항목</th><th>일반적인 사업계획서</th><th>다시 짠 덱</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>표지</td><td>회사명 · 슬로건 · 연혁 · 수상</td><td>사업의 변화를 한 문장으로</td></tr>
+        <tr><td>문제 정의</td><td>“환경 문제가 심각합니다”</td><td>사용 시간 · 재사용 저해 요인으로 분해</td></tr>
+        <tr><td>솔루션</td><td>기능 · 기술 설명 나열</td><td>고객 · 가격 · 역할이 다른 3층 구조</td></tr>
+        <tr><td>수익</td><td>3년 매출 추정표</td><td>단위 경제성 4개 숫자 + 재방문</td></tr>
+        <tr><td>발표</td><td>슬라이드를 그대로 읽음</td><td>슬라이드는 근거, 말은 결론</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="num">·</span>지금 덱에 그대로 대 보는 점검표</h2>
+    <ul class="check">
+      <li>표지 한 줄만 읽고 "무엇을 하는 회사인지" 말할 수 있는가</li>
+      <li>문제 장에 돈으로 환산된 숫자가 세 개 이상 있는가</li>
+      <li>문제 장을 읽고 다음 장이 예측되는가</li>
+      <li>솔루션 장에 고객·가격이 다른 층이 나뉘어 있는가</li>
+      <li>단위 경제성(객단가 · 원가 · 기여이익 · 재방문)이 숫자로 있는가</li>
+      <li>모든 수치에 출처와 기준연도가 붙어 있는가</li>
+    </ul>
+    <p>여섯 개 중 넷이 비어 있다면, 템플릿을 바꾸기 전에 목차부터 다시 잡는 편이 결과가 빠릅니다. 반대로 이 여섯 개가 채워져 있는데도 미팅이 잡히지 않는다면, 그때는 덱이 아니라 사업 지표나 접촉 경로의 문제일 가능성이 큽니다.</p>
+
+    <div class="cta">
+      <h3>덱 한 벌을 같은 논리로 다시 짜 드립니다</h3>
+      <p>지금 쓰는 덱(또는 기획 메모)과 투자 단계를 알려 주시면, 목차 설계부터 장별 구성·시각화·발표 노트까지 만듭니다. 첫 장 서너 장은 방향 확인용으로 먼저 보여 드립니다.</p>
+      <ul>
+        <li><a href="../index.html#free-trial">IR 덱 무료 상담 · 무료 시안 1컷 신청 →</a></li>
+        <li><a href="https://kmong.com/@그로우랩스튜디오" target="_blank" rel="noopener">크몽 상품 모음 (IR 피칭덱 · 상세 · 랜딩) ↗</a></li>
+        <li><a href="https://kmong.com/gig/900547" target="_blank" rel="noopener">랜딩페이지 · 모바일 웹 UI (290,000원~) ↗</a></li>
+        <li><a href="https://litt.ly/growlabstudio" target="_blank" rel="noopener">상품 모음 · 그로우랩스튜디오 ↗</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="site">
+    <p>이 글의 예시(가상 스타트업 LOOP)는 설명을 위해 새로 만든 사례이며, 등장하는 상호·수치는 모두 가상입니다. 투자 유치나 매출을 수치로 약속하지 않습니다. 실제 작업에서는 확인되지 않은 수치를 비워 두고 출처를 함께 표기합니다.</p>
+    <p><a href="../index.html">← 그로우랩스튜디오로 돌아가기</a> · <a href="first-screen.html">노트 01 — 상세페이지 첫 화면</a> · <a href="https://maily.so/growlabstudio" target="_blank" rel="noopener">무료 뉴스레터</a></p>
+  </footer>
+</div>
+</body>
+</html>
